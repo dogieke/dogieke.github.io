@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>杨恩泽 Enze Yang — 内容生产 · AI 产品与评测作品集</title>
+  <meta name="description" content="杨恩泽（西交利物浦大学全球公共政策与国际关系硕士）个人作品集：AI 产品与评测实验、Agent 工程治理、内容与媒介写作、国际政策研究。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">杨恩泽 · Enze Yang</a>
+      <nav class="nav-links">
+        <a href="#ai-cases">AI 产品与评测</a>
+        <a href="#publishing">出版与知识编排</a>
+        <a href="#writing">内容与研究写作</a>
+        <a href="#tools">轻量工具</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Portfolio · Content, Research &amp; AI Product Evaluation</p>
+        <h1>用写作定义规格，用真实评测打磨 AI 与内容产品</h1>
+        <p class="hero-lead">
+          我是杨恩泽，西交利物浦大学全球公共政策与国际关系硕士（全英授课，2027 年 4 月预计毕业）。
+          我的工作处在<strong>内容与研究理解</strong>和<strong>AI Agent 产品/评测实践</strong>的交汇处：
+          不满足于写几条提示词，而是习惯把真实痛点拆成可证伪的规格（Spec）、建立盲测与护栏、让产品与内容在可验证的迭代里变扎实。
+        </p>
+        <div class="meta-strip">
+          <span>Base：苏州（可沟通上海/远程）</span>
+          <span>意向：内容策划与产品 · AI 产品与评测 · 研究洞察与 AI 应用（2027 全职 / 转正实习）</span>
+          <span>邮箱：<a href="mailto:enze.yang@foxmail.com">enze.yang@foxmail.com</a></span>
+          <span>GitHub：<a href="https://github.com/dogieke" target="_blank" rel="noopener">github.com/dogieke</a></span>
+        </div>
+        <div class="pill-row">
+          <span class="pill accent">AI 产品评测与消融</span>
+          <span class="pill accent">Spec 驱动 Agent 工作流</span>
+          <span class="pill accent">内容审美与媒介分析</span>
+          <span class="pill">出版级 EPUB 编排</span>
+          <span class="pill">全英政策与 AI 治理研究</span>
+          <span class="pill">R / Python 数据分析</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块 1：AI 产品与评测硬案例 -->
+    <section id="ai-cases" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2>一、AI 产品、评测闭环与运行时治理</h2>
+          <p>所有案例均来自本机真实运行的项目、测试数据与日志审计，包含失败记录与产品取舍，不掩盖边界。</p>
+        </div>
+
+        <!-- Case 1: pstack-loop -->
+        <article class="case-feature">
+          <div class="card-kicker">CASE 01 · AI 生成内容自动评测与盲评打擂 · 含可交互 Demo</div>
+          <h3>pstack-loop：锁死 Spec、随机盲评与「人工否决重跑」的两阶段迭代闭环</h3>
+          <p>
+            针对 AI 生成信息可视化网页容易「卡片堆砌成墙、自评虚高」的问题，设计了四角色隔离的自动 Refine Loop：
+            <strong>实现者</strong> ≠ <strong>Headless Chrome 机械门禁脚本（check.py）</strong> ≠ <strong>独立挑刺员</strong> ≠ <strong>随机翻转 A/B 并隐藏版本号的盲评裁判</strong>，并设自动停机阈值防止空转。
+          </p>
+          <p>
+            第一阶段虽然跑出机械门禁 10/10 全绿、盲评 4.50 的长页版 <code>v3</code>，但我真机验收后直接否决了「长文卡片墙」形态，重写并锁定 <strong>Spec v2.0（一屏零滚动流程图工作台，12 项硬门禁）</strong>重跑 3 轮：
+            页面总高从 <strong>4,697px 压缩至 900px</strong>（1440×900 视口一屏零滚动），可见字数减少 <strong>77.9%（3,775 → 835 字）</strong>，揭盲评分从 <strong>2.18 升至 4.80</strong>。
+          </p>
+          <div class="metrics-row">
+            <span class="metric-chip">12/12 机械门禁全绿</span>
+            <span class="metric-chip">4,697px → 900px 一屏</span>
+            <span class="metric-chip">字数 -77.9%（835 字）</span>
+            <span class="metric-chip">盲评 2.18 → 4.80</span>
+          </div>
+          <div class="compare-grid">
+            <figure class="shot">
+              <img src="assets/images/pstack-before-v3.png" alt="第一阶段长页卡片版 v3 截图" loading="lazy" />
+              <figcaption>Before（Spec v1 冠军 v3）：指标全绿但仍需长滚动，经人工验收否决方向</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/images/pstack-after-v6.png" alt="第二阶段一屏流程图工作台 v6 定稿截图" loading="lazy" />
+              <figcaption>After（Spec v2 定稿 v6）：左 65% 泳道流程图 + 双闸门回路 + 右 35% 节点详情</figcaption>
+            </figure>
+          </div>
+          <div class="action-row">
+            <a class="btn-link" href="demo/pstack-workflow-map.html" target="_blank" rel="noopener">在线体验 v6 交互工作台（新窗口）</a>
+          </div>
+        </article>
+
+        <!-- Case 2: ebook-refine -->
+        <article class="case-feature">
+          <div class="card-kicker">CASE 02 · 数据标注规范、轻量 ML 评测与安全护栏 · 内容科技产品</div>
+          <h3>ebook-refine：EPUB 脏版式智能精修 CLI（四分类护栏 + 三轨外部盲测）</h3>
+          <p>
+            电子书自动排版最大的产品风险不是「不够好看」，而是<strong>把诗歌、图注、脚注、目录项误当成正文统一缩进，把书排坏</strong>。
+            我先定义《段落角色标注铁律》（<code>body</code> / <code>heading</code> / <code>protect</code> / <code>noise</code> + <code>is_mixed</code> 混排检测），确立<strong>「正文文字一字不改」</strong>与<strong>「置信度 &lt; 0.75 自动弃权回退 protect」</strong>两条安全底线，再迭代轻量 GBDT 分类器（模型仅 47–60 KB，单本处理 75–416 ms）与规则裁决器。
+          </p>
+          <p>
+            围绕 <strong>24 本锁定盲测书（80,034 个金标段落）</strong>和 3 组独立外部盲测（野外新书 6 本用 Apple Books 真机逐页肉眼打分 4 改善 / 2 完好保护 / 0 退化；重度 OCR 脏书 20 本零崩溃无损；极端版式 15 本如实记录单行 TXT 锯齿退化进缺口清单）建立消融与红队对抗体系：
+            v5→v6 红队误伤块数降 <strong>42.8%（689 → 394）</strong>，v7 温度缩放将校准误差 ECE 压低约 <strong>71%（0.00715 → 0.00205）</strong>。当前自动化回归套件 60 项中 58 项通过（余 2 项为默认模型切至 v7 后旧测试断言待同步）。
+          </p>
+          <div class="metrics-row">
+            <span class="metric-chip">80,034 金标盲测段落</span>
+            <span class="metric-chip">置信度 &lt;0.75 保守弃权</span>
+            <span class="metric-chip">红队误伤 -42.8%</span>
+            <span class="metric-chip">ECE 校准误差 -71%</span>
+            <span class="metric-chip">单本 75–416ms</span>
+          </div>
+          <div class="compare-grid">
+            <figure class="shot">
+              <img src="assets/images/ebook-before-w04.png" alt="Apple Books 修复前红框 XML 报错截图" loading="lazy" />
+              <figcaption>Before（野外盲测 W04 原书）：未闭合 XML 导致 Apple Books 红框丢页</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/images/ebook-after-w04.png" alt="Apple Books 修复后正常排版截图" loading="lazy" />
+              <figcaption>After（精修后）：XML 错误清零，正文恢复 2em 缩进与 1.6 倍行距，无文字损失</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Case 3 & 4 side by side -->
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-kicker">CASE 03 · 真实会话度量与阅读体验设计</div>
+            <h3>pi-tui-lab：用 74.7 MB 真实日志重构 Agent 终端阅读体验</h3>
+            <p>
+              统计 30 个真实 Agent 会话（125,281 行）发现：<strong>思考流（32.7%）+ 工具输出（63.9%）占了 96.6% 的字符</strong>，真正给人看的正文仅 3.4%。
+              采用 <code>per-block</code> 单行折叠把 60 条消息从 <strong>24.4 屏压到 3.5 屏（-85.7%）</strong>；用 <code>pyte</code> 逐格测 PTY 对比度，揪出第三方插件强行覆写主题 token 的根因，把 WCAG 不达标从 <strong>58 格压至 2 格</strong>非文本连接符，20/20 回归通过；并依据 CPU 实测（30fps 持续占 7.9% 单核）果断默认关闭动效。
+            </p>
+            <div class="compare-grid">
+              <figure class="shot">
+                <img src="assets/images/tui-before.png" alt="终端优化前噪音铺屏" loading="lazy" />
+                <figcaption>Before：思考与工具输出铺满全宽</figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="assets/images/tui-after.png" alt="终端优化后单行折叠与居中排版" loading="lazy" />
+                <figcaption>After：单行折叠 + 80 列文章排版</figcaption>
+              </figure>
+            </div>
+            <figure class="shot" style="margin-top: 6px;">
+              <img src="assets/images/tui-article-demo.png" alt="终端文章排版合成演示图" loading="lazy" />
+              <figcaption>合成演示页：正文 80 列光学居中、代码与表格独立 110 列</figcaption>
+            </figure>
+          </article>
+
+          <article class="card">
+            <div class="card-kicker">CASE 04 · Agent 产品 PRD 与运行时审计</div>
+            <h3>机制优先于约定：产出治理门禁 &amp; 运行时卡点审计</h3>
+            <p>
+              <strong>① Agent 产出治理 PRD + <code>agent-write-lint</code>（853 行）</strong>：
+              针对多 Agent 写盘膨胀与规则漂移，提出「<strong>机制门禁优先于提示词约定</strong>」与「治理杠杆在容器和生命周期，不在单纯数量上限」。代码在 Antigravity 与 Pi 双运行时落地 <strong>WL001–WL007</strong> 七条分级拦截规则（<code>deny / ask / warn</code>）与显式豁免逃生阀，并如实区分 PRD R1–R7 的已实现与待建设边界。
+            </p>
+            <p>
+              <strong>② <code>dsh-agent-friction-audit</code>（改环境，不改模型）</strong>：
+              审计 8 个真实会话、<strong>15,984 条事件、2,655 次工具调用</strong>，得出反直觉结论：工具本身报错率仅 <strong>0.75%</strong>，真正消耗体验的是等待与沉默——<strong>36.5% 的轮次（19/52）被用户手动掐断</strong>、57 次自动压缩 100% 失败重试、253 次串行冷启动浏览器进程。通过改超时配置、关冲突压缩、合并浏览器脚本与确立「先报计划、里程碑同步」协议，并用独立探针做同进程热对照实验验证生效。
+            </p>
+            <div class="metrics-row">
+              <span class="metric-chip">15,984 审计事件</span>
+              <span class="metric-chip">0.75% 工具报错 vs 36.5% 掐断</span>
+              <span class="metric-chip">7 条双运行时门禁</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块 2：出版与知识编排 -->
+    <section id="publishing" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2>二、出版级知识编排与硬件调试复盘</h2>
+          <p>把阅读审美、内容结构设计和工程验证结合在一起，不做粗暴的「AI 总结改写」。</p>
+        </div>
+
+        <div class="case-feature">
+          <div class="book-cover-layout">
+            <img src="assets/images/se-primer-cover.png" alt="面向 Agent 软件工程原著摘录读本原创封面" loading="lazy" />
+            <div>
+              <div class="card-kicker">PUBLISHING WORKFLOW · 私人学习读本工程复盘（不公开分发原著正文）</div>
+              <h3>用 AI 做出版级知识编排：5 卷 12 章纯原著摘录 EPUB 3 与 Kobo 失败复盘</h3>
+              <p>
+                <strong>编排定位</strong>：让大模型直接总结经典软件工程原著容易丢失完整论证链；我改走「<strong>体系结构由人定 Spec，正文坚持纯原著摘录、一字不改写</strong>」路线，将 10 部经典教材与多篇工程论文编排为 5 卷 12 章（约 35.4 万字私人读本），正文零编者打断，全部出处收进 72 对双向弹窗脚注。构建链跑通自研 <strong>276 项结构验收（276/276 通过）</strong>与国际标准 <strong>EPUBCheck 5.4.0 零错误零警告</strong>。
+              </p>
+              <p>
+                <strong>失败复盘转化为 <code>ebook-agent</code> 需求文档</strong>：部署到实体 Kobo 阅读器调封面铺满屏幕时，文件层 276 项全绿但待机封面仍有白边，三个假设连续证伪。我将这次挫败拆解为 8 个通用人机协作缺口，沉淀为 12 模块 P0–P2 需求文档，并把单次 session 里的 <strong>207 次手工 bash 固化成 14 个子命令、带备份回滚与进度保护的 CLI</strong>——「文件全绿，不等于用户问题被解决」。
+              </p>
+              <div class="metrics-row">
+                <span class="metric-chip">276/276 结构验收通过</span>
+                <span class="metric-chip">EPUBCheck 0 错 0 警</span>
+                <span class="metric-chip">207 次手工 → 14 子命令</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块 3：内容生产、随笔与研究写作 -->
+    <section id="writing" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2>三、内容生产、媒介观察与英文政策研究</h2>
+          <p>长期人文阅读与媒体实践是我的底盘：既能写接地气的媒介文化随笔与科普选题，也能完成近万词英文实证论文与政策简报。</p>
+        </div>
+
+        <div class="essay-list">
+          <article class="essay-item">
+            <div class="essay-top">
+              <h3>媒介分析随笔：《土味短视频：不是电影的子孙，而是民间小调的孩子》</h3>
+              <span class="essay-date">原创随笔 · 约 600 字</span>
+            </div>
+            <p>从符号学（一级/二级符号）与观看伦理切入，辨析城乡结合部短视频为何不是拙劣的电影模仿，而是普通人借手机记录并寄托愿望的「生活片段」。</p>
+            <div class="quote-box">
+              “短视频在这里从光影的艺术史里面脱节，其并非电影的子孙而是民间小调的孩子……不能高傲地以为他们的精神世界空空如也，走进他们精神的荒原，看到一大片沙漠里生长了可怜的三两朵花，那是他们悉心呵护的结果。”
+            </div>
+          </article>
+
+          <article class="essay-item">
+            <div class="essay-top">
+              <h3>交互设计短文：《Vibecreating by writing》（写作驱动的 Agent 交互）</h3>
+              <span class="essay-date">产品思考 · 已落地为 write-sync 工具</span>
+            </div>
+            <p>提出以「持续写作」替代碎片化「聊天许愿」的人机协作方式，并与 Agent 协作将其落地为 Obsidian 增量块同步 + 终端 Bracketed Paste + 自动切回光标的轻量闭环。</p>
+            <div class="quote-box">
+              “Chatting 输出散乱的思绪，而 writing 是通向完整的内容。Writing 的过程强迫我思考更多，让我为总体的设计负责，而不是向 agent 许愿。”
+            </div>
+          </article>
+
+          <article class="essay-item">
+            <div class="essay-top">
+              <h3>AI 治理硕士论文（全英终稿）：<em>Code vs. Code</em>（2024 加沙“Lavender”算法打击争议）</h3>
+              <span class="essay-date">2026.12 · 9,977 words · XJTLU MA</span>
+            </div>
+            <p>
+              收集 2024.4–6 窗口期 <strong>19 份英文一手公开文本</strong>，对 <strong>168 条目标核验段落（164 个独立锚点）</strong>执行互斥单维编码与 1,008 项规则一致性自审计（不虚报编码员间信度系数）。
+              发现官方与批评方共享国际人道法（IHL）与人工核验语言，但在 <strong>92.3%（155/168）</strong>的核验语段与 17/19 篇文本中无人追问「为何人工批准即可赋予致命武力正当性」——论证程序性核验同时构成<strong>「战术问责底线」与「管理主义天花板」</strong>，并向 UN CCW 与军售审查提出基于「可核验速度」的功能审查建议。
+            </p>
+          </article>
+
+          <article class="essay-item">
+            <div class="essay-top">
+              <h3>英文政策简报代表作：非对称 AI 国家策略 &amp; 中加「三级选择性接触」备忘录</h3>
+              <span class="essay-date">2026.04–05 · INS421 / INS430</span>
+            </div>
+            <p>
+              <strong>① <em>Circumventing U.S. Compute Hegemony</em>（10 页政策简报）</strong>：基于「武器化相互依赖」分析算力出口管制咽喉点，提出用软硬件一体的工业 AI 赋能全球南方，给出大基金三期转向工业部署、中东/东盟物理隔离「算力大使馆（Compute Embassies）」与「南南数据合作社」三条可执行建议。<br />
+              <strong>② <em>Canada-China Tiered Selective Engagement</em>（6 页外长备忘录）</strong>：以 Open / Regulated / Prohibited 三级规则框架替代模糊对抗定性，体现面向非专业决策者的前置结论写作能力。
+            </p>
+          </article>
+
+          <article class="essay-item">
+            <div class="essay-top">
+              <h3>内容实习、科普选题与长期阅读底盘</h3>
+              <span class="essay-date">媒体实战 · 豆瓣 600+ 书影音</span>
+            </div>
+            <p>
+              <strong>观察者网 · 观视频创新部实习编导（2022.6–2022.9）</strong>：参与<a href="https://space.bilibili.com/54992199/" target="_blank" rel="noopener">《维为道来》</a>素材组织与标签化素材库搭建（简历口径节目相关播放量 125 万+）、参与公众号与播客运营（累计阅读内部统计 10 万+），以及英文时政播客 <a href="https://thechinaacademy.org/video-speak-softly/" target="_blank" rel="noopener">《Speak Softly》</a> 社媒推广（实习期听众由约 20 增至 1,000+，内部口径）。<br />
+              <strong>AI 科普选题规划</strong>：坚持 <em>Not content, attention</em>，面向真实新手痛点设计渐进序列（Markdown 符号解析、普通人配置 API、Chat 与 Agent 的本质区别、为什么不能分享 API Key / localhost）。<br />
+              <strong>阅读与音乐审美</strong>：豆瓣「<a href="https://www.douban.com/people/165417127/" target="_blank" rel="noopener">书田</a>」累计记录书影音 600+ 条（读书 350+ 本，覆盖中国政治经济、微观史、哲学思想史与中外文学），长期中国摇滚聆听并撰有崔健《时代的晚上》聆听视角转换札记。
+            </p>
+            <div class="tag-list">
+              <span class="tag-mini">置身事内</span>
+              <span class="tag-mini">叫魂</span>
+              <span class="tag-mini">奶酪与蛆虫</span>
+              <span class="tag-mini">西方哲学史讲演录</span>
+              <span class="tag-mini">百年孤独</span>
+              <span class="tag-mini">娱乐至死</span>
+              <span class="tag-mini">崔健 / 窦唯 / Pink Floyd</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块 4：轻量工具 -->
+    <section id="tools" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2>四、其他轻量工具与开源项目</h2>
+          <p>围绕真实个人场景快速做出的小工具，覆盖浏览器扩展、多模态转写、Agent Skill 规范与原生渲染路由。</p>
+        </div>
+
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">项目</th>
+              <th style="width: 56%;">解决的问题与关键设计</th>
+              <th style="width: 22%;">链接 / 状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ChatPin</strong><br /><span style="font-size:12px;color:#71717a;">Chrome Extension (MV3)</span></td>
+              <td>针对 LLM 长对话的会话级「图钉书签」：选中文本标记高亮、支持单钉/多钉模式与快捷键跳转（<code>Cmd+B</code> / <code>Alt+1/2</code>），刻意设计为关闭页面即清的纯内存轻量交互。</td>
+              <td><a href="https://github.com/dogieke/ChatPin-chrome-extension" target="_blank" rel="noopener">GitHub 仓库</a></td>
+            </tr>
+            <tr>
+              <td><strong>url2text</strong><br /><span style="font-size:12px;color:#71717a;">Python CLI / Agent Skill</span></td>
+              <td>YouTube / B站视频转文案：字幕优先秒级返回，无字幕自动走本地 ASR 兜底；支持批量清单输出，自动归一化 B站「稍后再看」BV 号避免字幕覆盖。</td>
+              <td><a href="https://github.com/dogieke/url2text" target="_blank" rel="noopener">GitHub 仓库</a></td>
+            </tr>
+            <tr>
+              <td><strong>job-deep-seeker</strong><br /><span style="font-size:12px;color:#71717a;">Agent Skill 架构</span></td>
+              <td>将求职流程与具体工具环境解耦的 5 阶段 Skill 方法论，内置 6 套独立 Design Token 简历排版体系、情境索引错题本与隐私运行产物隔离。</td>
+              <td><a href="https://github.com/dogieke/job-deep-seeker" target="_blank" rel="noopener">GitHub 仓库</a></td>
+            </tr>
+            <tr>
+              <td><strong>Answer Router</strong><br /><span style="font-size:12px;color:#71717a;">本地交互原型</span></td>
+              <td>把 Agent 输出按形态路由到原生应用（交互 HTML → Safari、长文 Markdown → Typora），并用零依赖本地 HTTP 服务实现 <code>file://</code> 页面交互数据回传 Agent。</td>
+              <td>本地原型（可现场演示）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>杨恩泽 Enze Yang</strong> · 西交利物浦大学 全球公共政策与国际关系硕士（2027.4 毕业）
+      </div>
+      <div>
+        <a href="mailto:enze.yang@foxmail.com">enze.yang@foxmail.com</a> ·
+        <a href="https://github.com/dogieke" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.douban.com/people/165417127/" target="_blank" rel="noopener">豆瓣「书田」</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
