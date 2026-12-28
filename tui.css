@@ -274,26 +274,57 @@ body {
 
 @media (min-width: 760px) and (max-width: 1023px) {
   .poplar-backdrop {
-    left: calc(165px - min(100vh, 980px) * 0.34);
-    opacity: 0.65;
+    height: min(94vh, 960px);
+    width: calc(min(94vh, 960px) * 260 / 440);
+    left: max(calc(24px - min(94vh, 960px) * 0.161), calc(176px - min(94vh, 960px) * 0.30));
+    opacity: 0.84;
   }
 
   .home-page .canvas {
-    max-width: min(490px, calc(100% - clamp(11.5rem, 24vw, 16rem)));
-    margin-left: clamp(11.5rem, 24vw, 16rem);
+    max-width: min(492px, calc(100% - clamp(13.5rem, 27vw, 16.5rem)));
+    margin-left: clamp(13.5rem, 27vw, 16.5rem);
     margin-right: auto;
     transform: none;
   }
 }
 
-@media (max-width: 759px) {
+@media (min-width: 1024px) and (orientation: portrait) and (min-height: 1200px) {
   .home-page {
-    justify-content: flex-start;
+    padding-bottom: clamp(6rem, 12vh, 14rem);
   }
 
   .poplar-backdrop {
-    left: calc(40px - min(100vh, 980px) * 0.34);
-    opacity: 0.16;
+    height: min(84vh, 1560px);
+    width: calc(min(84vh, 1560px) * 260 / 440);
+    left: max(calc(48px - min(84vh, 1560px) * 0.161), calc(50% - 215px - min(84vh, 1560px) * 0.30));
+    opacity: 0.90;
+  }
+
+  .home-page .canvas {
+    max-width: 515px;
+    transform: translateX(148px);
+  }
+}
+
+@media (max-width: 759px) {
+  .home-page {
+    --m-gap: clamp(14px, 4.1vw, 28px);
+    --m-tree-h: clamp(460px, 64vh, 660px);
+    --m-tree-w: calc(var(--m-tree-h) * 0.134);
+    justify-content: flex-start;
+  }
+
+  @supports (height: 1svh) {
+    .home-page {
+      --m-tree-h: clamp(460px, 64svh, 660px);
+    }
+  }
+
+  .poplar-backdrop {
+    height: var(--m-tree-h);
+    width: calc(var(--m-tree-h) * 260 / 440);
+    left: calc(var(--m-gap) - var(--m-tree-h) * 0.161);
+    opacity: 0.68;
   }
 }
 
@@ -814,9 +845,12 @@ figure.shot figcaption {
 
 /* Responsive */
 @media (max-width: 759px) {
-  body,
-  .home-page {
+  body {
     padding: 2.2rem 1.25rem 3.5rem;
+  }
+
+  body.home-page {
+    padding: 2.4rem var(--m-gap) 3rem calc(var(--m-gap) * 2 + var(--m-tree-w));
   }
 
   .topbar {
@@ -824,11 +858,26 @@ figure.shot figcaption {
   }
 
   .identity {
-    margin-bottom: 48px;
+    margin-bottom: 30px;
+  }
+
+  .identity h1 {
+    font-size: 19.5px;
+  }
+
+  .bio-degree {
+    font-size: 11.6px;
+    line-height: 1.58;
+    margin-bottom: 10px;
+  }
+
+  .meta-line {
+    font-size: 11px;
+    gap: 4px 14px;
   }
 
   .dir-section {
-    margin-bottom: 30px;
+    margin-bottom: 22px;
   }
 
   .identity .bio {
@@ -847,23 +896,31 @@ figure.shot figcaption {
   }
 
   .dir-head {
-    padding-left: 26px;
+    font-size: 10.5px;
+    padding-left: 21px;
+    margin-bottom: 2px;
   }
 
   .dir-item a {
     display: grid;
-    grid-template-columns: 26px minmax(0, 1fr);
+    grid-template-columns: 21px minmax(0, 1fr);
     gap: 0;
     margin: 0;
-    padding: 8px 0;
+    padding: 4.5px 0;
   }
 
   .dir-idx {
     position: static;
     top: 0;
     width: auto;
+    font-size: 10.5px;
     text-align: left;
     padding-top: 0;
+  }
+
+  .dir-title {
+    font-size: 13.2px;
+    line-height: 1.48;
   }
 }
 
