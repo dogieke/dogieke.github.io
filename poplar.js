@@ -14,7 +14,7 @@
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
-    const W = 360;
+    const W = 140;
     const H = 225;
     canvas.width = W;
     canvas.height = H;
@@ -90,7 +90,7 @@
     }
 
     const poplar = createPoplar({
-      baseX: W * 0.125,
+      baseX: W * 0.36,
       baseY: H * 1.02,
       height: H * 0.96,
       crownW: 12.2,

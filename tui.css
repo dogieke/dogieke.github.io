@@ -133,17 +133,25 @@ body {
 }
 
 /* ============================================================================
-   Home Layout: Single Wind-Bent Poplar on Left + Minimal 600px Directory
+   Home Layout: Centered Composition [Left Poplar + 600px Directory]
+   Bilateral visual symmetry across 1280px, 1440px, 1920px & 2560px screens
    ============================================================================ */
 .home-page {
   font-size: 14.5px;
   line-height: 1.76;
-  padding: 4.5rem 1.5rem 4.5rem;
+  padding: clamp(3.5rem, 8vh, 6rem) 1.5rem clamp(3.5rem, 8vh, 6rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .poplar-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: max(-40px, calc(50% - 360px - 22.4vh));
+  width: calc(100vh * 140 / 225);
+  height: 100vh;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
@@ -158,38 +166,70 @@ body {
 }
 
 .poplar-wash {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(252, 251, 249, 0.0) 0%,
-    rgba(252, 251, 249, 0.05) 18%,
-    rgba(252, 251, 249, 0.88) 28%,
-    rgba(252, 251, 249, 0.97) 35%
-  );
-}
-
-[data-theme="nord"] .poplar-wash {
-  background: linear-gradient(
-    90deg,
-    rgba(46, 52, 64, 0.0) 0%,
-    rgba(46, 52, 64, 0.07) 18%,
-    rgba(46, 52, 64, 0.88) 28%,
-    rgba(46, 52, 64, 0.97) 35%
-  );
+  display: none;
 }
 
 @media (min-width: 1120px) {
   .home-page .canvas {
     max-width: var(--measure);
-    margin-left: clamp(22rem, 31vw, 32rem);
-    margin-right: auto;
+    margin: 0 auto;
+    transform: translateX(132px);
+  }
+}
+
+@media (min-width: 1600px) {
+  .home-page {
+    font-size: 15.5px;
+  }
+
+  .home-page .identity h1 {
+    font-size: 23px;
+  }
+
+  .home-page .identity .bio,
+  .home-page .dir-title {
+    font-size: 15.5px;
+  }
+
+  .home-page .canvas {
+    max-width: 640px;
+    transform: translateX(148px);
+  }
+
+  .poplar-backdrop {
+    left: calc(50% - 390px - 22.4vh);
+  }
+}
+
+@media (min-width: 2100px) {
+  .home-page {
+    font-size: 16.5px;
+  }
+
+  .home-page .identity h1 {
+    font-size: 25px;
+  }
+
+  .home-page .identity .bio,
+  .home-page .dir-title {
+    font-size: 16.5px;
+  }
+
+  .home-page .canvas {
+    max-width: 680px;
+    transform: translateX(176px);
+  }
+
+  .poplar-backdrop {
+    left: calc(50% - 430px - 22.4vh);
   }
 }
 
 @media (min-width: 860px) and (max-width: 1119px) {
+  .poplar-backdrop {
+    left: calc(110px - 22.4vh);
+  }
+
   .home-page .canvas {
     max-width: min(var(--measure), 68vw);
     margin-left: clamp(13rem, 23vw, 18rem);
@@ -198,21 +238,13 @@ body {
 }
 
 @media (max-width: 859px) {
-  .poplar-wash {
-    background: linear-gradient(
-      90deg,
-      rgba(252, 251, 249, 0.45) 0%,
-      rgba(252, 251, 249, 0.9) 25%,
-      rgba(252, 251, 249, 0.96) 100%
-    );
+  .home-page {
+    justify-content: flex-start;
   }
-  [data-theme="nord"] .poplar-wash {
-    background: linear-gradient(
-      90deg,
-      rgba(46, 52, 64, 0.45) 0%,
-      rgba(46, 52, 64, 0.9) 25%,
-      rgba(46, 52, 64, 0.96) 100%
-    );
+
+  .poplar-backdrop {
+    left: calc(60px - 22.4vh);
+    opacity: 0.35;
   }
 }
 
