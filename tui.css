@@ -204,17 +204,8 @@ body {
     font-size: 12.5px;
   }
 
-  .home-page .dir-head,
-  .home-page .dir-idx {
-    font-size: 12px;
-  }
-
-  .home-page .dir-item a {
-    grid-template-columns: 30px minmax(0, 1fr);
-  }
-
   .home-page .dir-head {
-    padding-left: 30px;
+    font-size: 12px;
   }
 
   .home-page .canvas {
@@ -249,17 +240,8 @@ body {
     font-size: 13px;
   }
 
-  .home-page .dir-head,
-  .home-page .dir-idx {
-    font-size: 12.5px;
-  }
-
-  .home-page .dir-item a {
-    grid-template-columns: 32px minmax(0, 1fr);
-  }
-
   .home-page .dir-head {
-    padding-left: 32px;
+    font-size: 12.5px;
   }
 
   .home-page .canvas {
@@ -373,7 +355,7 @@ body {
    Home Identity Block
    ============================================================================ */
 .identity {
-  margin-bottom: 64px;
+  margin-bottom: 72px;
 }
 
 .identity h1 {
@@ -429,10 +411,10 @@ body {
 }
 
 /* ============================================================================
-   Minimal Single-Line Directory — Flush-left index axis + aligned title column
+   Minimal Single-Line Directory — Pure flush-left axis + strong Gestalt rhythm
    ============================================================================ */
 .dir-section {
-  margin-bottom: 34px;
+  margin-bottom: 50px;
 }
 
 .dir-section:last-of-type {
@@ -447,8 +429,8 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
-  padding-left: 28px;
-  margin-bottom: 1px;
+  padding-left: 0;
+  margin-bottom: 7px;
 }
 
 .dir-list {
@@ -461,11 +443,8 @@ body {
 
 .dir-item a {
   position: relative;
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0;
-  padding: 5px 10px;
+  display: block;
+  padding: 3.5px 10px;
   margin: 0 -10px;
   border-radius: 5px;
   color: var(--fg);
@@ -481,23 +460,11 @@ body {
   outline: none;
 }
 
-/* Flush-left index shares exact 0px axis with name, degree & contact line */
-.dir-idx {
-  position: relative;
-  top: -0.5px;
-  text-align: left;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--dim);
-  font-variant-numeric: tabular-nums;
-}
-
 .dir-title {
   color: var(--fg);
   font-size: 14.5px;
   font-weight: 450;
-  line-height: 1.55;
+  line-height: 1.48;
   letter-spacing: -0.005em;
   transition: color 110ms ease;
 }
@@ -858,7 +825,7 @@ figure.shot figcaption {
   }
 
   .identity {
-    margin-bottom: 30px;
+    margin-bottom: 36px;
   }
 
   .identity h1 {
@@ -866,18 +833,18 @@ figure.shot figcaption {
   }
 
   .bio-degree {
-    font-size: 11.6px;
+    font-size: 12px;
     line-height: 1.58;
     margin-bottom: 10px;
   }
 
   .meta-line {
-    font-size: 11px;
+    font-size: 11.5px;
     gap: 4px 14px;
   }
 
   .dir-section {
-    margin-bottom: 22px;
+    margin-bottom: 30px;
   }
 
   .identity .bio {
@@ -896,30 +863,19 @@ figure.shot figcaption {
   }
 
   .dir-head {
-    font-size: 10.5px;
-    padding-left: 21px;
-    margin-bottom: 2px;
+    font-size: 11px;
+    padding-left: 0;
+    margin-bottom: 5px;
   }
 
   .dir-item a {
-    display: grid;
-    grid-template-columns: 21px minmax(0, 1fr);
-    gap: 0;
+    display: block;
     margin: 0;
-    padding: 4.5px 0;
-  }
-
-  .dir-idx {
-    position: static;
-    top: 0;
-    width: auto;
-    font-size: 10.5px;
-    text-align: left;
-    padding-top: 0;
+    padding: 3.5px 0;
   }
 
   .dir-title {
-    font-size: 13.2px;
+    font-size: 13.8px;
     line-height: 1.48;
   }
 }
