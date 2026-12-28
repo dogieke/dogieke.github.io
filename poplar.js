@@ -1,12 +1,13 @@
 /* ============================================================================
-   Single Wind-Bent Lombardy Poplar (Populus nigra 'Italica')
-   - Stands along the left horizon beside the terminal portfolio canvas
-   - Cantilever wind-bending physics (bend ∝ h^2) + upward gust wave + leaf flutter
-   - 4x4 Ordered Bayer pixel dithering (image-rendering: pixelated)
+   Single Lombardy Poplar (Populus nigra 'Italica') — Gentle Breeze Edition
+   - Stands quietly to the left of the portfolio directory
+   - 260x440 fine 4x4 Ordered Bayer dithering, gentle natural leaf green
+   - Anchored trunk + ascending secondary branch + inner twigs (no floating tufts)
+   - Gentle breeze by default (respects prefers-reduced-motion); press [w] to pause
    - Syncs automatically with Light (#fcfbf9) and Nord Dark (#2e3440) themes
    ============================================================================ */
 (function () {
-  const WIND_STORAGE_KEY = "enze-portfolio-wind";
+  const WIND_STORAGE_KEY = "enze-portfolio-wind-v3";
 
   function initPoplar() {
     const canvas = document.getElementById("poplar-canvas");
@@ -14,8 +15,8 @@
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
-    const W = 140;
-    const H = 225;
+    const W = 260;
+    const H = 440;
     canvas.width = W;
     canvas.height = H;
 
@@ -31,133 +32,102 @@
       15 / 16,  7 / 16, 13 / 16,  5 / 16
     ];
 
-    // Deterministic PRNG for consistent sculptural silhouette
     let seed = 7331;
     function rand() {
       seed = (seed * 16807) % 2147483647;
       return (seed - 1) / 2147483646;
     }
 
-    // Build ONE tall, slender, flame-shaped Lombardy poplar
-    function createPoplar(cfg) {
-      const tufts = [];
-      const steps = cfg.tuftCount;
-      for (let i = 0; i < steps; i++) {
-        // u = 0 at ground, u = 1 at spire tip; foliage begins cleanly above lower trunk
-        const u = 0.08 + (i / (steps - 1)) * 0.92;
-        const env =
-          u < 0.24
-            ? 0.42 + 0.58 * Math.sin(((u - 0.08) / 0.16) * (Math.PI / 2))
-            : Math.pow(Math.max(0.04, 1 - (u - 0.24) / 0.78), 0.72);
+    const scale = 1.82;
+    const crownW = 20.5;
+    const tufts = [];
 
-        const halfW = cfg.crownW * env;
-        const clusterN = u > 0.86 ? 2 : 3;
-        for (let j = 0; j < clusterN; j++) {
-          const side = (j / (clusterN - 1) - 0.5) * 2 + (rand() - 0.5) * 0.5;
-          tufts.push({
-            u,
-            offsetX: side * halfW * (0.45 + rand() * 0.62),
-            rx: (2.1 + rand() * 2.5) * (0.48 + 0.52 * env) * cfg.scale,
-            ry: (4.8 + rand() * 5.2) * (0.55 + 0.45 * env) * cfg.scale,
-            tilt: side * 0.13 + (rand() - 0.5) * 0.15,
-            phase: rand() * Math.PI * 2,
-            quiverFreq: 1.4 + rand() * 1.5,
-            sunExposure: side > -0.15 ? 0.68 + rand() * 0.32 : 0.14 + rand() * 0.24,
-            density: 0.48 + rand() * 0.42
-          });
-        }
-      }
-
-      // Slender ascending side-shoot (characteristic fastigiate poplar secondary spire)
-      for (let i = 0; i < 24; i++) {
-        const u = 0.28 + (i / 23) * 0.46;
-        const localU = (u - 0.28) / 0.46;
-        const env = Math.sin(localU * Math.PI * 0.88 + 0.15);
+    // Main crown foliage anchored close to trunk & inner ascending twigs
+    const tuftCount = 96;
+    for (let i = 0; i < tuftCount; i++) {
+      const u = 0.08 + (i / (tuftCount - 1)) * 0.90;
+      const env =
+        u < 0.24
+          ? 0.42 + 0.58 * Math.sin(((u - 0.08) / 0.16) * (Math.PI / 2))
+          : Math.pow(Math.max(0.05, 1 - (u - 0.24) / 0.77), 0.76);
+      const halfW = crownW * env;
+      const clusterN = u > 0.84 ? 2 : 3;
+      for (let j = 0; j < clusterN; j++) {
+        const side = (j / (clusterN - 1) - 0.5) * 2 + (rand() - 0.5) * 0.34;
+        const spread = 0.28 + rand() * 0.52;
         tufts.push({
+          branch: "main",
           u,
-          offsetX: cfg.crownW * (0.52 + localU * 0.72) + (rand() - 0.5) * 3.0,
-          rx: (1.7 + rand() * 2.0) * cfg.scale,
-          ry: (4.0 + rand() * 4.2) * cfg.scale,
-          tilt: 0.22 + (rand() - 0.5) * 0.1,
+          offsetX: side * halfW * spread,
+          rx: (2.2 + rand() * 2.3) * (0.50 + 0.50 * env) * scale,
+          ry: (5.0 + rand() * 4.8) * (0.55 + 0.45 * env) * scale,
+          tilt: side * 0.11 + (rand() - 0.5) * 0.10,
           phase: rand() * Math.PI * 2,
-          quiverFreq: 1.7 + rand() * 1.4,
-          sunExposure: 0.88,
-          density: 0.54 + rand() * 0.34
+          quiverFreq: 0.85 + rand() * 0.75,
+          sunExposure: side > -0.15 ? 0.68 + rand() * 0.32 : 0.15 + rand() * 0.24,
+          density: 0.56 + rand() * 0.38
         });
       }
-
-      return Object.assign({}, cfg, { tufts });
     }
 
-    const poplar = createPoplar({
+    // Secondary ascending spire anchored directly along side-limb curve
+    const sideN = 34;
+    for (let i = 0; i < sideN; i++) {
+      const localU = i / (sideN - 1);
+      const u = 0.24 + localU * 0.48;
+      const branchEnv = Math.sin(localU * Math.PI * 0.85 + 0.18);
+      tufts.push({
+        branch: "side",
+        u,
+        localU,
+        offsetX: (rand() - 0.5) * 1.5 * scale,
+        rx: (1.8 + rand() * 1.8) * (0.48 + 0.52 * branchEnv) * scale,
+        ry: (4.2 + rand() * 3.8) * (0.52 + 0.48 * branchEnv) * scale,
+        tilt: 0.20 + (rand() - 0.5) * 0.08,
+        phase: rand() * Math.PI * 2,
+        quiverFreq: 0.95 + rand() * 0.75,
+        sunExposure: 0.86,
+        density: 0.58 + rand() * 0.34
+      });
+    }
+
+    const poplar = {
       baseX: W * 0.36,
-      baseY: H * 1.02,
-      height: H * 0.96,
-      crownW: 12.2,
-      scale: 0.98,
-      leanBase: 16.5,
-      swayAmp: 7.8,
-      phase: 0.0,
-      tuftCount: 66
-    });
+      baseY: H * 1.01,
+      height: H * 0.95,
+      crownW,
+      scale,
+      leanBase: 26.0,
+      swayAmp: 5.2,
+      rippleAmp: 0.55,
+      tufts
+    };
 
-    // Subtle mouse-driven passing breeze
-    let gustVelocity = 0;
-    let lastX = 0;
-    window.addEventListener(
-      "mousemove",
-      function (e) {
-        const dx = Math.abs(e.clientX - lastX);
-        lastX = e.clientX;
-        gustVelocity = Math.min(1.5, gustVelocity + dx * 0.0045);
-      },
-      { passive: true }
-    );
-
-    // Wind state with prefers-reduced-motion respect + persisted preference
-    const prefersReduced =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let windOn = !prefersReduced;
+    // Gentle breeze by default (respects prefers-reduced-motion); [w] toggles pause
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let windOn = !prefersReducedMotion;
     try {
       const savedWind = localStorage.getItem(WIND_STORAGE_KEY);
       if (savedWind === "off") windOn = false;
-      if (savedWind === "on") windOn = true;
+      else if (savedWind === "on") windOn = true;
     } catch (_) {}
 
-    const windBtn = document.getElementById("wind-toggle");
-    function syncWindBtn() {
-      if (windBtn) windBtn.textContent = windOn ? "[w] wind: on" : "[w] wind: still";
-    }
-    function toggleWind() {
-      windOn = !windOn;
-      try {
-        localStorage.setItem(WIND_STORAGE_KEY, windOn ? "on" : "off");
-      } catch (_) {}
-      syncWindBtn();
-      if (!windOn) render(simT);
-    }
-    syncWindBtn();
-    if (windBtn) windBtn.addEventListener("click", toggleWind);
-
-    document.addEventListener("keydown", function (e) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const tag = (e.target && e.target.tagName) || "";
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
-      if (e.key === "w") toggleWind();
-    });
-
-    let simT = 1.15;
+    let simT = 1.25;
     let lastTs = 0;
-    const FRAME_MS = 64; // ~15.5fps
+    let rafId = 0;
+    const FRAME_MS = 78;
 
-    function spineX(p, u, t) {
-      const steadyWind =
-        Math.sin(t * 0.72 + p.phase) * 0.65 +
-        Math.sin(t * 1.58 + p.phase * 1.4) * 0.35 +
-        gustVelocity * 0.85;
-      const ripple = Math.sin(t * 2.15 - u * 4.2 + p.phase) * 1.8 * u * u;
-      const bend = (p.leanBase + steadyWind * p.swayAmp) * Math.pow(u, 2.05) + ripple;
-      return p.baseX + bend;
+    function spineX(u, t) {
+      const steady = Math.sin(t * 0.34) * 0.65 + Math.sin(t * 0.74) * 0.35;
+      const ripple = Math.sin(t * 1.05 - u * 3.8) * poplar.rippleAmp * poplar.scale * u * u;
+      return poplar.baseX + (poplar.leanBase + steady * poplar.swayAmp) * Math.pow(u, 2.05) + ripple;
+    }
+
+    function sideBranchX(u, localU, t) {
+      return spineX(u, t) + poplar.crownW * (0.14 + Math.pow(localU, 0.82) * 0.88);
     }
 
     function render(t) {
@@ -165,35 +135,73 @@
 
       sctx.clearRect(0, 0, W, H);
       sctx.save();
-      sctx.filter = "blur(1.15px)";
-
-      // 1. Slender rooted trunk curving gently upward into the wind
-      sctx.strokeStyle = "rgba(235, 30, 0, 0.94)";
+      sctx.filter = "blur(1.85px)";
+      sctx.strokeStyle = "rgba(230, 35, 0, 0.94)";
       sctx.lineCap = "round";
-      for (let seg = 0; seg < 10; seg++) {
-        const u0 = seg * 0.09;
-        const u1 = (seg + 1) * 0.09;
-        sctx.lineWidth = Math.max(0.85, (3.5 - u0 * 2.6) * poplar.scale);
+
+      // 1. Main trunk up to u = 0.96
+      for (let seg = 0; seg < 12; seg++) {
+        const u0 = (seg / 12) * 0.96;
+        const u1 = ((seg + 1) / 12) * 0.96;
+        sctx.lineWidth = Math.max(0.9, (3.2 - u0 * 2.4) * poplar.scale);
         sctx.beginPath();
-        sctx.moveTo(spineX(poplar, u0, t), poplar.baseY - u0 * poplar.height);
-        sctx.lineTo(spineX(poplar, u1, t), poplar.baseY - u1 * poplar.height);
+        sctx.moveTo(spineX(u0, t), poplar.baseY - u0 * poplar.height);
+        sctx.lineTo(spineX(u1, t), poplar.baseY - u1 * poplar.height);
         sctx.stroke();
       }
 
-      // 2. Dense ascending fastigiate foliage tufts
+      // 2. Ascending secondary limb + inner structural twigs
+      sctx.strokeStyle = "rgba(215, 45, 0, 0.86)";
+      for (let seg = 0; seg < 7; seg++) {
+        const l0 = seg / 7;
+        const l1 = (seg + 1) / 7;
+        const u0 = 0.22 + l0 * 0.48;
+        const u1 = 0.22 + l1 * 0.48;
+        sctx.lineWidth = Math.max(0.75, (1.85 - l0 * 1.15) * poplar.scale);
+        sctx.beginPath();
+        sctx.moveTo(
+          seg === 0 ? spineX(u0, t) : sideBranchX(u0, l0, t),
+          poplar.baseY - u0 * poplar.height
+        );
+        sctx.lineTo(sideBranchX(u1, l1, t), poplar.baseY - u1 * poplar.height);
+        sctx.stroke();
+      }
+
+      const twigUs = [0.18, 0.30, 0.42, 0.54, 0.66, 0.78];
+      sctx.strokeStyle = "rgba(195, 50, 0, 0.68)";
+      for (let k = 0; k < twigUs.length; k++) {
+        const uBase = twigUs[k];
+        const uTip = Math.min(0.95, uBase + 0.11);
+        const dir = k % 2 === 0 ? -1 : 1;
+        const env = Math.pow(Math.max(0.15, 1 - (uBase - 0.22) / 0.78), 0.76);
+        sctx.lineWidth = 0.85 * poplar.scale;
+        sctx.beginPath();
+        sctx.moveTo(spineX(uBase, t), poplar.baseY - uBase * poplar.height);
+        sctx.lineTo(
+          spineX(uTip, t) + dir * poplar.crownW * 0.48 * env,
+          poplar.baseY - uTip * poplar.height
+        );
+        sctx.stroke();
+      }
+
+      // 3. Anchored foliage tufts
       for (let i = 0; i < poplar.tufts.length; i++) {
         const tf = poplar.tufts[i];
-        const sx = spineX(poplar, tf.u, t);
         const y = poplar.baseY - tf.u * poplar.height;
-        const flutter = Math.sin(t * tf.quiverFreq + tf.phase) * (0.9 + tf.u * 1.4);
-        const x = sx + tf.offsetX + flutter;
-        const slopeBend = (poplar.leanBase + poplar.swayAmp * 0.45) * 0.011 * tf.u;
-        const rot = tf.tilt + slopeBend + Math.sin(t * 2.0 + tf.phase) * 0.07;
+        const anchorX =
+          tf.branch === "side"
+            ? sideBranchX(tf.u, tf.localU, t)
+            : spineX(tf.u, t);
+        const flutter = Math.sin(t * tf.quiverFreq + tf.phase) * (0.18 + tf.u * 0.32) * poplar.scale;
+        const x = anchorX + tf.offsetX + flutter;
+        const rot = tf.tilt + 0.16 * tf.u + Math.sin(t * 0.9 + tf.phase) * 0.035;
 
-        const rVal = Math.round(255 * tf.density);
-        const gVal = Math.round(255 * tf.sunExposure);
-        sctx.fillStyle = "rgba(" + rVal + "," + gVal + ",0,0.74)";
-
+        sctx.fillStyle =
+          "rgba(" +
+          Math.round(255 * tf.density) +
+          "," +
+          Math.round(255 * tf.sunExposure) +
+          ",0,0.78)";
         sctx.save();
         sctx.translate(x, y);
         sctx.rotate(rot);
@@ -206,7 +214,7 @@
       }
       sctx.restore();
 
-      // 3. 4x4 Ordered Bayer dithering + sunlit windward edge highlight
+      // 4. 4x4 Ordered Bayer dithering with quiet natural poplar green
       const src = sctx.getImageData(0, 0, W, H).data;
       const out = ctx.createImageData(W, H);
       const dst = out.data;
@@ -217,53 +225,51 @@
         for (let x = 0; x < W; x++) {
           const idx = (row + x) << 2;
           const a = src[idx + 3] / 255;
-          if (a < 0.03) continue;
+          if (a < 0.035) continue;
 
-          const density = (src[idx] / 255) * a;
+          const dens = (src[idx] / 255) * a;
           const sun = (src[idx + 1] / 255) * a;
-          const threshold = BAYER4[by + (x & 3)];
+          const th = BAYER4[by + (x & 3)];
 
           const rIdx = (row + Math.min(W - 1, x + 1)) << 2;
           const uIdx = (Math.max(0, y - 1) * W + x) << 2;
-          const edgeDiff =
+          const edge =
             Math.max(0, a - src[rIdx + 3] / 255) +
             Math.max(0, a - src[uIdx + 3] / 255);
 
           if (!isDark) {
-            // Light theme (#fcfbf9): sunlit poplar chartreuse-gold rim + sage/pine body
-            if (edgeDiff > 0.045 && sun + edgeDiff * 1.4 > threshold * 0.85) {
-              dst[idx] = 148;
-              dst[idx + 1] = 168;
-              dst[idx + 2] = 68;
-              dst[idx + 3] = 96;
-            } else if (density > threshold * 0.82 + 0.14) {
-              dst[idx] = 32;
-              dst[idx + 1] = 76;
-              dst[idx + 2] = 56;
-              dst[idx + 3] = 74;
-            } else if (density > threshold * 0.55 + 0.04) {
-              dst[idx] = 84;
-              dst[idx + 1] = 126;
-              dst[idx + 2] = 78;
-              dst[idx + 3] = 62;
+            if (edge > 0.04 && sun + edge * 1.25 > th * 0.86) {
+              dst[idx] = 138;
+              dst[idx + 1] = 164;
+              dst[idx + 2] = 96;
+              dst[idx + 3] = 66;
+            } else if (dens > th * 0.84 + 0.15) {
+              dst[idx] = 56;
+              dst[idx + 1] = 102;
+              dst[idx + 2] = 76;
+              dst[idx + 3] = 60;
+            } else if (dens > th * 0.56 + 0.06) {
+              dst[idx] = 102;
+              dst[idx + 1] = 138;
+              dst[idx + 2] = 98;
+              dst[idx + 3] = 44;
             }
           } else {
-            // Nord Dark theme (#2e3440): moonlit Nord frost & aurora-green poplar
-            if (edgeDiff > 0.045 && sun + edgeDiff * 1.3 > threshold * 0.85) {
+            if (edge > 0.045 && sun + edge * 1.25 > th * 0.86) {
               dst[idx] = 163;
               dst[idx + 1] = 190;
               dst[idx + 2] = 140;
-              dst[idx + 3] = 68;
-            } else if (density > threshold * 0.82 + 0.14) {
-              dst[idx] = 136;
-              dst[idx + 1] = 192;
-              dst[idx + 2] = 208;
-              dst[idx + 3] = 54;
-            } else if (density > threshold * 0.55 + 0.04) {
+              dst[idx + 3] = 52;
+            } else if (dens > th * 0.84 + 0.15) {
+              dst[idx] = 126;
+              dst[idx + 1] = 174;
+              dst[idx + 2] = 156;
+              dst[idx + 3] = 44;
+            } else if (dens > th * 0.56 + 0.06) {
               dst[idx] = 143;
               dst[idx + 1] = 188;
               dst[idx + 2] = 187;
-              dst[idx + 3] = 44;
+              dst[idx + 3] = 32;
             }
           }
         }
@@ -273,17 +279,39 @@
     }
 
     function tick(ts) {
-      requestAnimationFrame(tick);
-      if (document.hidden || !windOn) return;
+      if (!windOn) {
+        rafId = 0;
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+      if (document.hidden) return;
       if (ts - lastTs < FRAME_MS) return;
       const dt = Math.min(0.12, (ts - lastTs) / 1000 || 0.05);
       lastTs = ts;
-      gustVelocity *= 0.93;
-      simT += dt * (1.0 + gustVelocity * 0.8);
+      simT += dt * 0.72;
       render(simT);
     }
 
-    // Re-render immediately when tui.js toggles data-theme="nord"
+    function toggleWind() {
+      windOn = !windOn;
+      try {
+        localStorage.setItem(WIND_STORAGE_KEY, windOn ? "on" : "off");
+      } catch (_) {}
+      if (windOn && !rafId) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(tick);
+      } else if (!windOn) {
+        render(simT);
+      }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "w") toggleWind();
+    });
+
     new MutationObserver(function () {
       render(simT);
     }).observe(document.documentElement, {
@@ -292,7 +320,7 @@
     });
 
     render(simT);
-    requestAnimationFrame(tick);
+    if (windOn) rafId = requestAnimationFrame(tick);
   }
 
   if (document.readyState === "loading") {
