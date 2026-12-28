@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pi-tui-lab — 杨恩泽</title>
+  <link rel="stylesheet" href="../tui.css" />
+  <script src="../tui.js"></script>
+</head>
+<body>
+  <main class="canvas">
+    <header class="topbar">
+      <a class="back-link" data-home-link href="../index.html">← index</a>
+    </header>
+
+    <header class="doc-header">
+      <h1>pi-tui-lab：用真实会话日志重构终端阅读体验</h1>
+      <p class="doc-subtitle">
+        不凭感觉调配色，先统计 30 个真实 Agent 会话（74.7 MB、12.5 万行），再做 PTY 逐格对比度审计、原型矩阵实测与回归校验。你此刻正在浏览的这个作品集网站，配色与 80 列文章排版即直接取自这次实验的定稿预设。</p>
+    </header>
+
+    <article class="doc-body">
+      <div class="tui-log">
+        <div><span class="tui-ok">✓</span>30 个真实会话统计 · 74.7 MB · 125,281 行 · 定位 96.6% 非正文噪音</div>
+        <div><span class="tui-ok">✓</span>per-block 单行折叠 · 60 条消息从 24.4 屏压至 3.5 屏（-85.7%）</div>
+        <div><span class="tui-ok">✓</span>WCAG 对比度审计 · 58 格不达标压至 2 格非文本连接符 · 20/20 回归通过</div>
+      </div>
+
+      <h2>一、先量数据：为什么终端里的 Agent 越来越难读？</h2>
+      <p>
+        对本机 30 个真实会话做统计后，发现核心矛盾并不是「颜色不够多」，而是<strong>阅读比例严重失衡</strong>：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>消息块类型</th>
+              <th class="num">总字符数</th>
+              <th class="num">占比</th>
+              <th class="num">p90 单块长度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>user（用户提问）</td>
+              <td class="num">36,122</td>
+              <td class="num">0.5%</td>
+              <td class="num">—</td>
+            </tr>
+            <tr>
+              <td>assistant 正文</td>
+              <td class="num">200,415</td>
+              <td class="num">2.9%</td>
+              <td class="num">1,381</td>
+            </tr>
+            <tr>
+              <td>thinking（思考流）</td>
+              <td class="num">2,285,671</td>
+              <td class="num">32.7%</td>
+              <td class="num">2,554</td>
+            </tr>
+            <tr>
+              <td>toolResult（工具输出）</td>
+              <td class="num">4,476,213</td>
+              <td class="num">63.9%</td>
+              <td class="num">4,798</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>96.6% 的字符是思考过程与工具输出</strong>，真正需要人细读的对话正文只占 3.4%。同时 12.5 万行里有 20.9% 超过 80 列，在 136 列宽屏下铺满整屏，视线来回拉扯非常疲惫。</p>
+
+      <h2>二、逐格审计：为什么换了浅色主题还是看不清？</h2>
+      <p>
+        用 <code>pyte</code> 模拟真实 PTY 屏幕做逐格 WCAG 对比度审计，发现单改主题 token 只把低对比格数从 58 格降到 52 格——
+        追查源码才定位到真正元凶：第三方 <code>compact-tools</code> 插件在内部用 <code>withContrast()</code> 把完成态文字硬锁在 0.22–0.32 亮度带，导致浅色背景上无论怎么改主题，实际渲染依然是 1.92:1–2.16:1 的淡灰字。补齐对比度带补丁并内化工具行渲染后，所有文本单元格全部达到 WCAG ≥4.5:1（仅剩 2 格 3.56:1 的非文本树形连接符 <code>└</code>）。</p>
+
+      <h2>三、视觉实验与人工否决后的定稿预设</h2>
+      <ul>
+        <li><strong>80 列光学居中 + 代码块独立 110 列</strong>：实测 60 / 80 / 100 / 全宽四档后，正文锁定 80 列（约 40 个汉字），代码块与表格保持 110 列不被压扁。</li>
+        <li><strong>删掉左侧竖线 <code>▎</code></strong>：初版在消息块左侧加了 <code>▎</code> 边线，实机在 Otty 行距下断成虚线，体验极差——果断移除，改为「仅用户消息铺浅底、助手正文保持纯纸面」。</li>
+        <li><strong>工具单行折叠（per-block）</strong>：去掉第二行预览，把状态、工具名、参数摘要与耗时压进一行，60 条消息从 24.4 屏降到 3.5 屏（-85.7%）。</li>
+        <li><strong>默认关闭动效与右侧栏</strong>：实测 30fps 动效持续吃掉单核 CPU，且右侧边栏在终端里反而挤占阅读区，全部克制移除。</li>
+      </ul>
+
+      <div class="compare-grid">
+        <figure class="shot">
+          <img src="../assets/images/tui-before.png" alt="终端优化前铺屏截图" loading="lazy" />
+          <figcaption>Before：思考与工具输出全宽铺满，正文被淹没。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/images/tui-after.png" alt="终端优化后单行折叠截图" loading="lazy" />
+          <figcaption>After：单行工具与思考折叠 + 80 列居中排版 + 极简固定底栏。</figcaption>
+        </figure>
+      </div>
+
+      <figure class="shot">
+        <img src="../assets/images/tui-article-demo.png" alt="终端文章排版合成演示图" loading="lazy" />
+        <figcaption>80 列文章排版演示：悬挂缩进、引文诗歌与独立 110 列代码/表格——即本作品集网站的视觉原型。</figcaption>
+      </figure>
+    </article>
+
+    <footer class="doc-footer">
+      <a href="ebook-refine.html">← 上一篇：ebook-refine</a>
+      <a href="open-source-tools.html">下一篇：job-deep-seeker &amp; ChatPin →</a>
+    </footer>
+  </main>
+
+</body>
+</html>

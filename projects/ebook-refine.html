@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ebook-refine — 杨恩泽</title>
+  <link rel="stylesheet" href="../tui.css" />
+  <script src="../tui.js"></script>
+</head>
+<body>
+  <main class="canvas">
+    <header class="topbar">
+      <a class="back-link" data-home-link href="../index.html">← index</a>
+    </header>
+
+    <header class="doc-header">
+      <h1>ebook-refine：EPUB 电子书智能排版 CLI</h1>
+      <p class="doc-subtitle">
+        输入一本排版混乱的 EPUB，生成排版规范的新 EPUB；原文件不动、正文文字一字不改。内置轻量决策树分类器（v7，102 维特征）与离线 Agent 两阶段高风险裁决接口。</p>
+    </header>
+
+    <article class="doc-body">
+      <div class="tui-log">
+        <div><span class="tui-ok">✓</span>24 本锁定盲测书 · 80,034 个金标段落 · 最终准确率 99.20%（v7.1 + OptA）</div>
+        <div><span class="tui-ok">✓</span>15 本 dirty_layout 专项审计 · 15/15 空白归一化无损 · 15/15 一遍幂等 · 0 崩溃</div>
+        <div><span class="tui-ok">✓</span>pytest 全量回归 · 72 passed · 零额外第三方依赖</div>
+      </div>
+
+      <h2>一、核心产品判断：宁可漏排，绝不误伤</h2>
+      <p>
+        电子书自动排版最大的风险不是「不够好看」，而是<strong>把诗歌、图注、脚注、版权页或内嵌目录页误当成普通正文</strong>，统一加上首行缩进和行距，反而把书排坏。因此设计起点不是追更高的激进改写，而是先立安全护栏：</p>
+      <ul>
+        <li><strong>四动作框与混排检测</strong>：所有文本块划分为 <code>body</code>（允许统一缩进与行距）、<code>heading</code>（按标题排版并入目录）、<code>protect</code>（诗歌、引文、图注、版权页、目录项，原样不动）与 <code>noise</code>（插入式水印/广告候选），并设 <code>is_mixed</code> 识别同一样式类里的混排块。</li>
+        <li><strong>低置信度保守回退</strong>：模型置信度不足时自动弃权，保守回退为 <code>protect</code>，绝不贸然修改版式。</li>
+        <li><strong>原文无损与版权红线</strong>：默认纯本地模式（<code>--llm none</code>）绝不删除任何可见文本节点；正版 CIP/版权页（ISBN、出版社、版次、版权声明）受扫描、门禁与删除时三重保护，凡推广文本与版权内容混合一律 <code>keep</code>。</li>
+      </ul>
+
+      <h2>二、Agent 两阶段协作架构（不靠大模型硬啃全书）</h2>
+      <p>
+        整本书动辄几千个段落，全交给大模型既贵又不稳定。<code>ebook-refine</code> 把「确定性计算」和「高风险语义裁决」拆成三步：</p>
+<pre><code># 1. 本地只读分类 + 高风险样式组聚类，输出裁决包 JSON（不改文件）
+python3 -m ebook_refine input.epub --plan
+
+# 2. 仅针对高风险聚类，由 Agent 抽查样例并写出 decision JSON
+python3 -m ebook_refine input.epub --inspect-cluster &lt;cluster_id&gt;
+
+# 3. 本地回放裁决并导出新 EPUB（坏 JSON 或非法 action 静默回退）
+python3 -m ebook_refine input.epub -o output.epub --llm file:decisions.json --json</code></pre>
+      <p>
+        经 v7.1 宽采样与大书聚类上限控制，24 本盲测书的裁决包总计仅 255 个聚类、平均每本书约 <strong>2,684 tokens</strong>（结构干净的书直接零调用）。</p>
+
+      <h2>三、盲测与消融演进数据（24 本书 · 80,034 段落）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>版本配置</th>
+              <th class="num">错误块数</th>
+              <th class="num">全量准确率</th>
+              <th class="num">标题召回</th>
+              <th class="num">噪音召回</th>
+              <th class="num">误伤块 (harm)</th>
+              <th class="num">≥99% 书数</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>v5 基线</td>
+              <td class="num">23,705</td>
+              <td class="num">70.38%</td>
+              <td class="num">85.18%</td>
+              <td class="num">0.00%</td>
+              <td class="num">689</td>
+              <td class="num">8 / 24</td>
+            </tr>
+            <tr>
+              <td>v6 + OptA</td>
+              <td class="num">644</td>
+              <td class="num">99.20%</td>
+              <td class="num">98.18%</td>
+              <td class="num">38.89%</td>
+              <td class="num">57</td>
+              <td class="num">16 / 24</td>
+            </tr>
+            <tr>
+              <td>v7 纯决策树</td>
+              <td class="num">1,222</td>
+              <td class="num">98.47%</td>
+              <td class="num">92.21%</td>
+              <td class="num">72.22%</td>
+              <td class="num">64</td>
+              <td class="num">13 / 24</td>
+            </tr>
+            <tr>
+              <td><strong>v7.1 + OptA（最终）</strong></td>
+              <td class="num"><strong>641</strong></td>
+              <td class="num"><strong>99.20%</strong></td>
+              <td class="num"><strong>97.40%</strong></td>
+              <td class="num"><strong>72.22%</strong></td>
+              <td class="num"><strong>57</strong></td>
+              <td class="num"><strong>15 / 24</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        其中 <code>harm</code> 衡量「把本应 <code>protect</code> 的内容误判为 <code>body</code> 改坏」的次数，从 v5 的 689 块压低至 57 块。此外另建了 3 组外部盲测（野外 6 本真机肉眼逐页验收：4 本改善、2 本无损保护、0 退化；重度 OCR 20 本无损；极端脏版式 15 本专项审计，其中单本硬换行 TXT 成功合并 3,790 组、清理 10,989 个碎片 <code>&lt;p&gt;</code>）。</p>
+
+      <h2>四、真机前后对比与已知边界</h2>
+      <div class="compare-grid">
+        <figure class="shot">
+          <img src="../assets/images/ebook-before-w04.png" alt="修复前 XML 报错截图" loading="lazy" />
+          <figcaption>Before（野外盲测 W04 原书）：未闭合 XML 导致阅读器红框报错丢页。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/images/ebook-after-w04.png" alt="修复后正常排版截图" loading="lazy" />
+          <figcaption>After（精修导出）：XML 错误清零，恢复 2em 缩进与 1.6 倍行距，文字零损失。</figcaption>
+        </figure>
+      </div>
+
+      <div class="note-box">
+        <p><strong>诚实边界记录：</strong>不联网、不处理 DRM；诗歌与剧本全保护策略属于刻意保留的产品红线，不因追高召回率而放松；个别超复杂技术书中的代码块样式与原始损坏图片引用已记入缺口清单，持续迭代。</p>
+      </div>
+    </article>
+
+    <footer class="doc-footer">
+      <a href="../index.html">← 返回目录</a>
+      <a href="pi-tui-lab.html">下一篇：pi-tui-lab →</a>
+    </footer>
+  </main>
+
+</body>
+</html>

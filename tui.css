@@ -1,0 +1,771 @@
+/* ============================================================================
+   Terminal Portfolio — Minimalist Typography System
+   Type:    iA Writer Quattro Variable (self-hosted Latin, 400..700)
+            + PingFang SC (local CJK) + SF Mono (indices & code)
+   Measure: 600px (~40 CJK chars / 40ic) unified reading & directory column
+   Palette: Otty Warm Paper (#fcfbf9) + Nord Dark (#2e3440)
+   ============================================================================ */
+
+@font-face {
+  font-family: "iA Writer Quattro Variable";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/ia-writer-quattro-latin-wght-normal.woff2") format("woff2-variations");
+  /* Exclude CJK-shared punctuation so PingFang SC renders seamless —— and quotes */
+  unicode-range: U+20-7E, U+A0-A3, U+A5-FF, U+131, U+152-153, U+2022, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+  font-family: "iA Writer Quattro Variable";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/ia-writer-quattro-latin-wght-italic.woff2") format("woff2-variations");
+  unicode-range: U+20-7E, U+A0-A3, U+A5-FF, U+131, U+152-153, U+2022, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+  font-family: "iA Writer Quattro Fallback";
+  src: local("PingFang SC"), local("Hiragino Sans GB"), local("Helvetica Neue"), local("Arial");
+  size-adjust: 102%;
+  ascent-override: 95%;
+  descent-override: 24%;
+}
+
+:root {
+  --bg: #fcfbf9;
+  --surface: #f4f2ec;
+  --surface-tint: #eef3f7;
+  --surface-hover: rgba(26, 25, 23, 0.036);
+  --fg: #1a1917;
+  --fg-2: #2d2f33;
+  --muted: #666a70;
+  --dim: #8b8f96;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --link-underline: rgba(26, 25, 23, 0.24);
+  --success: #047857;
+  --warn: #b45309;
+  --rule: rgba(26, 25, 23, 0.09);
+  --rule-strong: rgba(26, 25, 23, 0.22);
+  --code-bg: rgba(26, 25, 23, 0.055);
+  --img-border: rgba(26, 25, 23, 0.12);
+
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-reading: "iA Writer Quattro Variable", "iA Writer Quattro Fallback",
+                  "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
+                  "Microsoft YaHei", sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  --text-doc-h1: 23px;
+
+  --measure: 600px;
+}
+
+[data-theme="nord"] {
+  --bg: #2e3440;
+  --surface: #3b4252;
+  --surface-tint: #353d4d;
+  --surface-hover: rgba(236, 239, 244, 0.05);
+  --fg: #eceff4;
+  --fg-2: #dce2ec;
+  --muted: #a8b1c2;
+  --dim: #7f8b9f;
+  --accent: #88c0d0;
+  --accent-strong: #8fbcbb;
+  --link-underline: rgba(236, 239, 244, 0.26);
+  --success: #a3be8c;
+  --warn: #ebcb8b;
+  --rule: rgba(236, 239, 244, 0.1);
+  --rule-strong: rgba(236, 239, 244, 0.24);
+  --code-bg: rgba(236, 239, 244, 0.08);
+  --img-border: rgba(236, 239, 244, 0.14);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: auto;
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+}
+
+html[data-theme="nord"] {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-reading);
+  font-size: var(--text-base);
+  line-height: 1.84;
+  letter-spacing: -0.005em;
+  background: var(--bg);
+  color: var(--fg-2);
+  min-height: 100vh;
+  padding: 3.5rem 1.5rem 5rem;
+}
+
+.canvas {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.nw {
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   Home Layout: Single Wind-Bent Poplar on Left + Minimal 600px Directory
+   ============================================================================ */
+.home-page {
+  font-size: 14.5px;
+  line-height: 1.76;
+  padding: 4.5rem 1.5rem 4.5rem;
+}
+
+.poplar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#poplar-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.poplar-wash {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(252, 251, 249, 0.0) 0%,
+    rgba(252, 251, 249, 0.05) 18%,
+    rgba(252, 251, 249, 0.88) 28%,
+    rgba(252, 251, 249, 0.97) 35%
+  );
+}
+
+[data-theme="nord"] .poplar-wash {
+  background: linear-gradient(
+    90deg,
+    rgba(46, 52, 64, 0.0) 0%,
+    rgba(46, 52, 64, 0.07) 18%,
+    rgba(46, 52, 64, 0.88) 28%,
+    rgba(46, 52, 64, 0.97) 35%
+  );
+}
+
+@media (min-width: 1120px) {
+  .home-page .canvas {
+    max-width: var(--measure);
+    margin-left: clamp(22rem, 31vw, 32rem);
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 860px) and (max-width: 1119px) {
+  .home-page .canvas {
+    max-width: min(var(--measure), 68vw);
+    margin-left: clamp(13rem, 23vw, 18rem);
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 859px) {
+  .poplar-wash {
+    background: linear-gradient(
+      90deg,
+      rgba(252, 251, 249, 0.45) 0%,
+      rgba(252, 251, 249, 0.9) 25%,
+      rgba(252, 251, 249, 0.96) 100%
+    );
+  }
+  [data-theme="nord"] .poplar-wash {
+    background: linear-gradient(
+      90deg,
+      rgba(46, 52, 64, 0.45) 0%,
+      rgba(46, 52, 64, 0.9) 25%,
+      rgba(46, 52, 64, 0.96) 100%
+    );
+  }
+}
+
+/* ============================================================================
+   Minimal Subpage Topbar (← index only)
+   ============================================================================ */
+.topbar {
+  margin-bottom: 36px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.back-link {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+/* Restrained editorial links inside prose & metadata */
+.meta-line a,
+.doc-body a,
+.doc-footer a,
+.footnote a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+.meta-line a:hover,
+.doc-body a:hover,
+.doc-footer a:hover,
+.footnote a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* ============================================================================
+   Home Identity Block
+   ============================================================================ */
+.identity {
+  margin-bottom: 48px;
+}
+
+.identity h1 {
+  font-size: var(--text-xl);
+  font-weight: 580;
+  letter-spacing: -0.018em;
+  color: var(--fg);
+  margin-bottom: 12px;
+  line-height: 1.28;
+}
+
+.identity h1 .en {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.78em;
+  margin-left: 0.5rem;
+  letter-spacing: 0;
+}
+
+.identity .bio {
+  color: var(--fg-2);
+  margin-bottom: 14px;
+  font-size: 14.5px;
+  line-height: 1.78;
+  line-break: strict;
+}
+
+.meta-line {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.meta-line span {
+  white-space: nowrap;
+}
+
+.meta-line .k {
+  color: var(--dim);
+  margin-right: 5px;
+}
+
+/* ============================================================================
+   Minimal Single-Line Directory — Single Swiss vertical axis + hanging index
+   ============================================================================ */
+.dir-section {
+  margin-bottom: 40px;
+}
+
+.dir-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.dir-head {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.dir-list {
+  list-style: none;
+}
+
+.dir-item {
+  margin-bottom: 0;
+}
+
+.dir-item a {
+  position: relative;
+  display: block;
+  padding: 5px 10px;
+  margin: 0 -10px;
+  border-radius: 5px;
+  color: var(--fg);
+  text-decoration: none;
+  transition: background-color 110ms ease;
+}
+
+.dir-item a:hover,
+.dir-item a:focus-visible,
+.dir-item.is-active a {
+  background: var(--surface-hover);
+  text-decoration: none;
+  outline: none;
+}
+
+/* Hanging index sits cleanly in the left margin so titles share exact 0px axis with h1 & dir-head */
+.dir-idx {
+  position: absolute;
+  left: -26px;
+  top: 8px;
+  width: 20px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.dir-title {
+  color: var(--fg);
+  font-size: 14.5px;
+  font-weight: 450;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  transition: color 110ms ease;
+}
+
+.dir-sub {
+  color: var(--muted);
+  font-weight: 400;
+  transition: color 110ms ease;
+}
+
+.dir-item a:hover .dir-title,
+.dir-item.is-active a .dir-title {
+  color: var(--accent);
+}
+
+.dir-item a:hover .dir-sub,
+.dir-item.is-active a .dir-sub {
+  color: var(--fg-2);
+}
+
+.dir-item a:hover .dir-idx,
+.dir-item.is-active a .dir-idx {
+  color: var(--accent);
+}
+
+/* ============================================================================
+   Article / Project Detail Page (600px ~ 40 CJK chars reading measure)
+   ============================================================================ */
+.doc-header {
+  margin-bottom: 32px;
+}
+
+.doc-header h1 {
+  font-size: var(--text-doc-h1);
+  font-weight: 580;
+  line-height: 1.32;
+  letter-spacing: -0.018em;
+  color: var(--fg);
+  margin-bottom: 12px;
+}
+
+.doc-header h1:last-child {
+  margin-bottom: 0;
+}
+
+.doc-subtitle {
+  color: var(--muted);
+  font-size: var(--text-base);
+  line-height: 1.78;
+  line-break: strict;
+}
+
+/* Article body typography */
+.doc-body h2 {
+  font-size: var(--text-lg);
+  font-weight: 580;
+  letter-spacing: -0.012em;
+  color: var(--fg);
+  margin: 42px 0 12px;
+  line-height: 1.38;
+}
+
+.doc-body h3 {
+  font-size: var(--text-base);
+  font-weight: 560;
+  color: var(--fg);
+  margin: 28px 0 6px;
+  line-height: 1.48;
+}
+
+.doc-body p {
+  margin-bottom: 16px;
+  color: var(--fg-2);
+  text-align: left;
+  line-break: strict;
+}
+
+.doc-body p:has(+ ul),
+.doc-body p:has(+ ol) {
+  margin-bottom: 8px;
+}
+
+.doc-body strong {
+  font-weight: 560;
+  color: var(--fg);
+}
+
+.doc-body hr {
+  border: none;
+  width: 36px;
+  border-top: 1px solid var(--rule-strong);
+  margin: 36px 0;
+}
+
+.doc-body ul,
+.doc-body ol {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+}
+
+.doc-body ul li,
+.doc-body ol li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 10px;
+  color: var(--fg-2);
+  text-align: left;
+  line-break: strict;
+}
+
+.doc-body ul li:last-child,
+.doc-body ol li:last-child {
+  margin-bottom: 0;
+}
+
+.doc-body ul li::before {
+  content: "–";
+  position: absolute;
+  left: 2px;
+  color: var(--dim);
+}
+
+.doc-body ol {
+  counter-reset: item;
+}
+
+.doc-body ol li::before {
+  counter-increment: item;
+  content: counter(item) ".";
+  position: absolute;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  top: 3px;
+}
+
+/* Editorial pull-quote — optical cap-to-baseline vertical rule */
+.quote-block {
+  position: relative;
+  padding: 0 0 0 18px;
+  margin: 24px 0;
+  font-size: var(--text-base);
+  line-height: 1.84;
+  color: var(--fg);
+  text-align: left;
+  line-break: strict;
+}
+
+.quote-block::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.34em;
+  bottom: 0.34em;
+  width: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.quote-block p:last-child {
+  margin-bottom: 0;
+}
+
+/* Quiet editorial note / postscript box — bleeds symmetrically to align text axis */
+.note-box {
+  background: var(--surface);
+  padding: 15px 18px;
+  border-radius: 5px;
+  margin: 28px -18px;
+  font-size: 14px;
+  line-height: 1.76;
+  color: var(--fg-2);
+}
+
+.note-box.user-tint {
+  background: var(--surface-tint);
+}
+
+.note-box p {
+  margin-bottom: 10px;
+}
+
+.note-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline code optically scaled down (~0.84em) */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--code-bg);
+  color: var(--fg);
+  padding: 0.12em 0.28em;
+  border-radius: 3px;
+}
+
+pre {
+  background: var(--surface);
+  padding: 15px 18px;
+  border-radius: 5px;
+  margin: 22px -18px 26px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--fg);
+}
+
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Clean tabular tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 22px 0 26px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+
+th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact status/metric readout block */
+.tui-log {
+  background: var(--surface);
+  padding: 14px 18px;
+  border-radius: 5px;
+  margin: 0 -18px 34px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.68;
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tui-log div + div {
+  margin-top: 4px;
+}
+
+.tui-ok {
+  color: var(--success);
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.tui-star {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+/* Figures & Before/After comparisons */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 28px;
+}
+
+figure.shot {
+  margin: 22px 0;
+}
+
+.compare-grid figure.shot {
+  margin: 0;
+}
+
+figure.shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--img-border);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+figure.shot figcaption {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.55;
+}
+
+/* Footnote & Prev/Next navigation */
+.footnote {
+  margin-top: 28px;
+  font-size: var(--text-xs);
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.doc-footer {
+  margin-top: 52px;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-family: var(--font-reading);
+  font-size: 12.5px;
+}
+
+.doc-footer a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.doc-footer a:hover {
+  color: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+  body,
+  .home-page {
+    padding: 2.2rem 1rem 3.5rem;
+  }
+
+  .topbar {
+    margin-bottom: 28px;
+  }
+
+  .identity {
+    margin-bottom: 36px;
+  }
+
+  .note-box,
+  .tui-log,
+  pre {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* On narrow viewports, pull hanging index cleanly inline without negative margin overflow */
+  .dir-item a {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 0 10px;
+    margin: 0;
+    padding: 5px 0;
+  }
+
+  .dir-idx {
+    position: static;
+    width: auto;
+    text-align: left;
+    padding-top: 2px;
+  }
+}
+
+@media print {
+  .poplar-backdrop,
+  .poplar-wash {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+}
