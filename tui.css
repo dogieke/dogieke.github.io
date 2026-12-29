@@ -201,7 +201,7 @@ body {
   }
 
   .home-page .meta-line {
-    font-size: 12.5px;
+    font-size: 13.5px;
   }
 
   .home-page .dir-head {
@@ -237,7 +237,7 @@ body {
   }
 
   .home-page .meta-line {
-    font-size: 13px;
+    font-size: 14.5px;
   }
 
   .home-page .dir-head {
@@ -331,7 +331,6 @@ body {
 }
 
 /* Restrained editorial links inside prose & metadata */
-.meta-line a,
 .doc-body a,
 .doc-footer a,
 .footnote a {
@@ -343,12 +342,25 @@ body {
   transition: color 120ms ease, text-decoration-color 120ms ease;
 }
 
-.meta-line a:hover,
 .doc-body a:hover,
 .doc-footer a:hover,
 .footnote a:hover {
   color: var(--accent);
   text-decoration-color: var(--accent);
+}
+
+.meta-line a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+.meta-line a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 /* ============================================================================
@@ -363,7 +375,7 @@ body {
   font-weight: 580;
   letter-spacing: -0.018em;
   color: var(--fg);
-  margin-bottom: 6px;
+  margin-bottom: 9px;
   line-height: 1.28;
 }
 
@@ -379,7 +391,7 @@ body {
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--muted);
-  margin-bottom: 12px;
+  margin-bottom: 5px;
 }
 
 .identity .bio {
@@ -392,13 +404,14 @@ body {
 }
 
 .meta-line {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: 1.6;
+  font-family: var(--font-reading);
+  font-size: 13px;
+  line-height: 1.55;
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
+  gap: 4px 18px;
+  align-items: baseline;
 }
 
 .meta-line span {
@@ -406,8 +419,11 @@ body {
 }
 
 .meta-line .k {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
   color: var(--dim);
-  margin-right: 8px;
+  margin-right: 6px;
+  letter-spacing: 0.02em;
 }
 
 /* ============================================================================
@@ -830,17 +846,19 @@ figure.shot figcaption {
 
   .identity h1 {
     font-size: 19.5px;
+    margin-bottom: 7px;
   }
 
   .bio-degree {
     font-size: 12px;
     line-height: 1.58;
-    margin-bottom: 10px;
+    margin-bottom: 4px;
   }
 
   .meta-line {
-    font-size: 11.5px;
-    gap: 4px 14px;
+    font-size: 12px;
+    line-height: 1.58;
+    gap: 3px 14px;
   }
 
   .dir-section {
