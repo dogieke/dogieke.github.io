@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>job-deep-seeker — 杨恩泽</title>
+  <link rel="stylesheet" href="../tui.css" />
+  <script src="../tui.js"></script>
+</head>
+<body>
+  <main class="canvas">
+    <header class="topbar">
+      <a class="back-link" data-home-link href="../index.html">← index</a>
+    </header>
+
+    <header class="doc-header">
+      <h1>job-deep-seeker：自动化求职 Skill</h1>
+      <p class="doc-subtitle">
+        一份与具体工具环境解耦的目标驱动 Agent Skill 规范：覆盖环境探测、多渠道岗位采集与择优、模板组合简历、投递与经验沉淀五个阶段。
+      </p>
+    </header>
+
+    <article class="doc-body">
+      <p>
+        仓库地址：<a href="https://github.com/dogieke/job-deep-seeker" target="_blank" rel="noopener">github.com/dogieke/job-deep-seeker</a>（MIT License）
+      </p>
+
+      <p>
+        做这个项目的初衷不是写一套绑死在自己电脑上的脚本，而是设计一份与具体工具环境解耦的目标驱动 Skill 规范：不管换到哪台机器、用什么 Agent 框架，都能走通「环境探测 → 多渠道采集与择优 → 真实素材整理 → 模板组合简历 → 投递与沉淀」五个阶段。
+      </p>
+
+      <ul>
+        <li><strong>渐进式披露（Progressive Disclosure）</strong>：主 <code>SKILL.md</code> 只保留流程骨架与触发索引，视觉模型选型、简历模板、错题本等分文档仅在对应阶段按需加载，控制上下文体积。</li>
+        <li><strong>采集量与投递量解耦 + 视觉诚实红线</strong>：明确要求采集池规模 ≥ 目标投递量 × 2 再择优，禁止单渠道凑数；若无多模态读图能力必须诚实声明，严禁凭常识编造岗位信息或邮箱。</li>
+        <li><strong>模板与风格分离的简历系统</strong>：基于 Open Design <code>resume-modern</code> 抽离出 6 套独立 Design Token（Apple / Minimal / Enterprise / Retro / Creative / Xiaohongshu），强制「先建 1 份高质量底版、再按岗微调」，避免 Agent 自由发挥导致排版崩坏。</li>
+        <li><strong>情境索引错题本（<code>log.md</code>）</strong>：把真实踩坑（如社交平台 <code>xsec_token</code> 裸 URL 触发风控 <code>300031</code>、海报 OCR 邮箱混入中文引导词）写成带「触发信号」的结构化经验卡；同一经验卡命中 ≥3 次自动升级为正文硬规则并从错题本清理，实现规则收敛。</li>
+      </ul>
+    </article>
+
+    <footer class="doc-footer">
+      <a href="ebook-refine.html">← 上一篇：ebook-refine</a>
+      <a href="chatpin.html">下一篇：ChatPin →</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatPin — 杨恩泽</title>
+  <link rel="stylesheet" href="../tui.css" />
+  <script src="../tui.js"></script>
+</head>
+<body>
+  <main class="canvas">
+    <header class="topbar">
+      <a class="back-link" data-home-link href="../index.html">← index</a>
+    </header>
+
+    <header class="doc-header">
+      <h1>ChatPin：LLM 对话书签浏览器扩展</h1>
+      <p class="doc-subtitle">
+        针对大模型长对话阅读困境的轻量 Chrome Extension（MV3）：像纸质书临时图钉一样标记关键句、快捷键瞬间跳转，关闭即清。
+      </p>
+    </header>
+
+    <article class="doc-body">
+      <p>
+        仓库地址：<a href="https://github.com/dogieke/ChatPin-chrome-extension" target="_blank" rel="noopener">github.com/dogieke/ChatPin-chrome-extension</a>
+      </p>
+
+      <p>
+        长对话是大模型使用里最常见的阅读困境：和 AI 讨论到第 30 轮时，想回头对照第 4 轮的一句关键结论，只能疯狂往上滚轮。ChatPin 刻意不做笨重的云同步知识库，而是做一个像纸质书临时「图钉」一样的轻量浏览器扩展（Chrome Extension MV3）：
+      </p>
+
+      <ul>
+        <li><strong>极简核心交互</strong>：在网页对话中选中任意文本，按 <code>Cmd+B</code> 标记高亮并插钉；按快捷键即可在多个标记点之间瞬间跳转。</li>
+        <li><strong>单钉 / 多钉模式切换</strong>：既支持只盯住一个锚点来回对照，也支持一次对话内维护多个临时书签。</li>
+        <li><strong>克制的生命周期设计</strong>：刻意设计为会话级纯内存状态，关闭标签页自动清空，不制造新的「收藏夹吃灰」焦虑。</li>
+      </ul>
+    </article>
+
+    <footer class="doc-footer">
+      <a href="job-deep-seeker.html">← 上一篇：job-deep-seeker</a>
+      <a href="book-cover-skill.html">下一篇：book-cover-skill →</a>
+    </footer>
+  </main>
+</body>
+</html>

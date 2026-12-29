@@ -14,7 +14,7 @@
     </header>
 
     <header class="doc-header">
-      <h1>ebook-refine：EPUB 电子书智能排版 CLI</h1>
+      <h1>ebook-refine：EPUB 排版决策树</h1>
       <p class="doc-subtitle">
         输入一本排版混乱的 EPUB，生成排版规范的新 EPUB；原文件不动、正文文字一字不改。内置轻量决策树分类器（v7，102 维特征）与离线 Agent 两阶段高风险裁决接口。</p>
     </header>
@@ -23,7 +23,7 @@
       <div class="tui-log">
         <div><span class="tui-ok">✓</span>24 本锁定盲测书 · 80,034 个金标段落 · 最终准确率 99.20%（v7.1 + OptA）</div>
         <div><span class="tui-ok">✓</span>15 本 dirty_layout 专项审计 · 15/15 空白归一化无损 · 15/15 一遍幂等 · 0 崩溃</div>
-        <div><span class="tui-ok">✓</span>pytest 全量回归 · 72 passed · 零额外第三方依赖</div>
+        <div><span class="tui-ok">✓</span>pytest 全量回归 · 82 passed · 零额外第三方依赖</div>
       </div>
 
       <h2>一、核心产品判断：宁可漏排，绝不误伤</h2>
@@ -125,7 +125,7 @@ python3 -m ebook_refine input.epub -o output.epub --llm file:decisions.json --js
 
     <footer class="doc-footer">
       <a href="../index.html">← 返回目录</a>
-      <a href="pi-tui-lab.html">下一篇：pi-tui-lab →</a>
+      <a href="job-deep-seeker.html">下一篇：job-deep-seeker →</a>
     </footer>
   </main>
 

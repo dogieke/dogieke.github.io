@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>book-cover-skill — 杨恩泽</title>
+  <link rel="stylesheet" href="../tui.css" />
+  <script src="../tui.js"></script>
+</head>
+<body>
+  <main class="canvas">
+    <header class="topbar">
+      <a class="back-link" data-home-link href="../index.html">← index</a>
+    </header>
+
+    <header class="doc-header">
+      <h1>book-cover-skill：电子书封面生成</h1>
+      <p class="doc-subtitle">
+        用代码配方生成电子书封面（默认 Kobo 1777×2400），并自动检查文字读序、灰度对比度与缩略图可读性。
+      </p>
+    </header>
+
+    <article class="doc-body">
+      <div class="tui-log">
+        <div><span class="tui-ok">✓</span>人机分工：Agent 负责判断书的气质、选配方与调参数；图形与排版全部由程序化代码完成</div>
+        <div><span class="tui-ok">✓</span>4 套视觉配方：<code>mono</code> / <code>organic</code> / <code>strip</code> / <code>slash</code>，适配 Kobo / Kindle / Standard 尺寸</div>
+        <div><span class="tui-ok">✓</span>自动质检门禁：<code>check.py</code> 同时校验 SVG 文字读序与真实像素画面的对比度、遮挡和缩略图辨识度</div>
+      </div>
+
+      <h2>一、为什么不直接用文生图模型画封面</h2>
+      <p>
+        给个人电子书补封面时，直接用 AI 文生图有两个顽疾：一是中文字体经常乱码、缺笔或编造副标题/推荐语；二是到了黑白墨水屏（如 Kobo）或 150px 书架缩略图下，底纹和文字糊成一片。
+      </p>
+      <p>
+        <code>book-cover-skill</code> 的思路是<strong>把审美选择交给 Agent，把文字准确性和几何排版锁死在代码里</strong>：
+      </p>
+      <ol>
+        <li><strong>元数据唯一真相铁律</strong>：封面上的每一个字必须来自核对过的 <code>meta.json</code>（自动识别并丢弃 <code>calibre</code> 等脏出版社字段，修正拼音作者名并记录版权页依据）；禁止模型自己翻译英文书名、编副标题或加「长篇小说」类标签。</li>
+        <li><strong>禁止手写或魔改 SVG</strong>：想调整视觉效果，只能换配方、换配色、换随机 seed 或调参数（如 <code>title_scale</code>、单色覆盖），防止模型随意手改坐标导致版面崩坏。</li>
+        <li><strong>质检不过禁止交付</strong>：每张输出同步生成 <code>.png</code>、<code>.svg</code> 和 <code>.check.json</code>，必须 <code>PASS</code>（或对 <code>WARN</code> 逐条给出可接受理由），<code>FAIL</code> 一律拦截。</li>
+      </ol>
+
+      <h2>二、四套程序化视觉配方</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>配方</th>
+              <th>视觉骨架</th>
+              <th>适用气质与题材</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>mono</code></td>
+              <td>纯色底 + 三组字，极简克制</td>
+              <td>文学、随笔、思想类（拿不准时的保底稿）</td>
+            </tr>
+            <tr>
+              <td><code>organic</code></td>
+              <td>高纯度色地 + 有机色块</td>
+              <td>乡土、家族、魔幻与情绪浓烈的小说（适合做系列）</td>
+            </tr>
+            <tr>
+              <td><code>strip</code></td>
+              <td>纸底 + 竖排签条</td>
+              <td>中文古典、史传、诗词</td>
+            </tr>
+            <tr>
+              <td><code>slash</code></td>
+              <td>巨字竖排 + 斜切色块</td>
+              <td>当代小说、悬疑、命运主题（2–6 字短书名最佳）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Agent 读完书目信息与开篇气质后，挑 2–3 套配方与配色批量出图，再拼出总览图 <code>_sheet.jpg</code> 供人目视挑选。
+      </p>
+
+      <h2>三、双层自动质检（<code>check.py</code>）</h2>
+      <p>
+        检查器刻意不做「好不好看」的主观评分，只拦截<strong>明确的错</strong>：
+      </p>
+      <ul>
+        <li><strong>SVG 结构与几何读序检查</strong>：校验每段 <code>&lt;text&gt;</code> 是否带合法 <code>data-role</code> 且严格等于 <code>meta.json</code> 字段；更关键的是按版面几何坐标重建真实阅读顺序（竖排从右到左、列内从上到下；横排从上到下、从左到右），专门拦截双列竖排把书名排错顺序的排版事故。</li>
+        <li><strong>真实像素渲染检查</strong>：将「有文字」与「无文字」两张渲染图做像素差分，自动检测四类视觉缺陷——文字是否被色块盖住或与底色融为一体、黑白灰度下（墨水屏场景）对比度是否偏弱、不同字段文字是否互相重叠或贴边裁切，以及缩到 150px 宽书架缩略图时书名是否依然可辨。</li>
+      </ul>
+
+      <h2>四、代码配方实跑样图（均通过 <code>check.py PASS</code>）</h2>
+      <div class="compare-grid cols-3">
+        <figure class="shot">
+          <img src="../assets/images/cover-demo-strip.png" alt="strip 竖签条配方样图：红楼梦" loading="lazy" />
+          <figcaption><code>strip / kraft</code> · 竖签条古典配方</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/images/cover-demo-slash.png" alt="slash 巨字斜切配方样图：白夜行" loading="lazy" />
+          <figcaption><code>slash / teal</code> · 巨字斜切配方</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/images/cover-demo-mono.png" alt="mono 单色极简配方样图：加缪手记" loading="lazy" />
+          <figcaption><code>mono / ultramarine</code> · 单色极简配方</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <footer class="doc-footer">
+      <a href="chatpin.html">← 上一篇：ChatPin</a>
+      <a href="../writing/vibecreating-by-writing.html">进入写作板块：用写作代替 Agent 许愿 →</a>
+    </footer>
+  </main>
+</body>
+</html>

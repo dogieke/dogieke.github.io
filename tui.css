@@ -775,6 +775,10 @@ td.num, th.num {
   margin: 24px 0 28px;
 }
 
+.compare-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 figure.shot {
   margin: 22px 0;
 }
@@ -878,6 +882,11 @@ figure.shot figcaption {
 
   .compare-grid {
     grid-template-columns: 1fr;
+  }
+
+  .compare-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .dir-head {

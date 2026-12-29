@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vibecreating by writing — 杨恩泽</title>
+  <title>用写作代替 Agent 许愿 — 杨恩泽</title>
   <link rel="stylesheet" href="../tui.css" />
   <script src="../tui.js"></script>
 </head>
@@ -14,50 +14,65 @@
     </header>
 
     <header class="doc-header">
-      <h1>Vibecreating by writing：用写作代替向 Agent 许愿</h1>
+      <h1>用写作代替 Agent 许愿</h1>
+      <p class="doc-subtitle">
+        为什么我删掉了「神奇提示词」，以及如何把「共同写作」做成真实的增量同步工具 <code>write-sync</code>。
+      </p>
     </header>
 
     <article class="doc-body">
+      <h2>一、为什么我删掉了「神奇提示词」</h2>
       <p>
-        我希望可以改变我和 Agent 的交互方式。既有的方式还是基于 chat，我希望新的交互方式更多基于 writing。</p>
+        我曾折腾了一晚上，想要一劳永逸地解决 LLM 不说人话的问题。我希望有一个神奇的提示词，可以得到符合我阅读习惯的生成内容；为此跑了漫长的测试，花费了不少 token，却无一所获。
+      </p>
+      <p>
+        后来喝巧克力牛奶的时候我突然想到：语言是共识和个人意识的桥梁。LLM 不说人话，是因为用户和 LLM 没有明确共识，没有基于已知的共识去沟通。这更多是用户的问题——用户没有提供足够的上下文，来让 LLM 明确用户的观点、前提与边界。
+      </p>
+      <p>
+        意识到这一点后，我删除了大量的系统提示词。尝试通过「神奇提示词」一劳永逸地解决和 Agent 的交流问题是无效的；真正应该提供的，是大量有效上下文。通过上下文，用户明确自己的想法，暴露自己想法的边界与前提，也暴露构思中的精巧与荒谬。而在 Context 管理里，一个绕不开的工作就是写作——用户必须通过共同写作来准确表达构思、熟悉上下文，稳固协作中的共识。
+      </p>
+
+      <h2>二、从 Chat 到 Writing</h2>
+      <p>
+        顺着这个想法，我希望改变我和 Agent 的交互方式：既有的方式还是基于 chat，我希望新的交互方式更多基于 writing。
+      </p>
       <div class="quote-block">
-        两者的区别在于：chatting 输出散乱的思绪，而 writing 是通向完整的内容。Writing 的过程强迫我思考更多，让我为总体的设计负责，而不是向 Agent 许愿。</div>
+        两者的区别在于：chatting 输出散乱的思绪，而 writing 是通向完整的内容。Writing 的过程强迫我思考更多，让我为总体的设计负责，而不是向 Agent 许愿。
+      </div>
       <p>
-        通过这个过程，也许我可以实现和 Agent 更好的 alignment，同时对项目拥有更好的把握感，更专注结构的设计以及关键决策。</p>
+        通过这个过程，也许我可以实现和 Agent 更好的 alignment，同时对项目拥有更好的把握感，更专注结构的设计以及关键决策。
+      </p>
+      <p>
+        我希望有一个可以同步的 writing area，在这里的写作可以同步给 Agent 只读。我比较偏好 Obsidian，因为可以聚拢相关的历史文档。接下来需要解决的是 Agent 的唤起——什么时候、怎么让 Agent 读取文本？我希望有一个快捷键，通过快捷键把改动发给 Agent。同时我担心每次把整篇文档喂进去会导致过高的 context 占用，所以我偏好 change block（增量区块）的输入，以快捷键触发作为节点快照，只抓取新增或改动的区块。
+      </p>
 
-      <h2>一、最初的构想与约束</h2>
-      <p>
-        我希望有一个可以同步的 writing area，在这里的写作可以同步给 Agent 只读。我比较偏好 Obsidian，因为可以聚拢相关的历史文档。</p>
-      <p>
-        接下来需要解决的是 Agent 的唤起——什么时候、怎么让 Agent 读取文本？我希望有一个快捷键，通过快捷键把改动发给 Agent。同时我担心每次把整篇文档喂进去会导致过高的 context 占用，所以我偏好 <strong>change block（增量区块）</strong>的输入，以快捷键触发作为节点快照，只抓取新增或改动的区块。</p>
-
-      <h2>二、从文件快照到终端直传的迭代复盘</h2>
+      <h2>三、从文件快照到终端直传的迭代复盘</h2>
       <ul>
         <li><strong>初版方案（文件快照）</strong>：快捷键触发脚本 → 保存并对比与上一次快照的差异 → 按空行切分改动区块写入临时文件 → 把路径发给 Agent。随后发现会堆积区块文档，于是加了记录上限。</li>
         <li><strong>顺手补齐交互细节</strong>：把「复制当前文件路径」设为 <code>Cmd+W</code>，给「发送工作区」快捷键 <code>Cmd+E</code> 加上自动终端聚焦，省去每次手动点切窗口。</li>
         <li><strong>架构简化（直接传文本）</strong>：后来彻底去掉中间文件，改为直接通过 Otty 接口发送增量文本——省掉工具调用 token，速度也快得多。其实这就是我最初想要的形态，但起初担心做不到，反而按自己能理解的方式构思了更绕的方案，耽误了实现。以后还是先清晰交付愿望与构思，同时认真学什么是架构。</li>
       </ul>
 
-      <h2>三、落地机制记录</h2>
-      <p>
-        最终版本的实现核心是终端的 <strong>Bracketed Paste（括号粘贴模式）</strong>：</p>
+      <h2>四、落地机制记录</h2>
+      <p>最终版本的实现核心是终端的 Bracketed Paste（括号粘贴模式）：</p>
       <ul>
         <li><code>write-sync</code> 把增量改动文本交给 <code>otty-cli pane send-text --submit</code>，Otty 用终端粘贴控制序列把整段文本一次性「贴」进输入框，这样正文里的换行符只会被当作普通换行，不会被拆成多次提前回车。</li>
         <li>整段正文粘贴完成后，Otty 再单独补发一次 Enter 键完成提交；脚本等待约 0.2s 确认落地，随后把 macOS 焦点自动切回 Obsidian 原光标位置。</li>
       </ul>
 
       <div class="note-box">
-        <p><strong>记一句关于架构的收获：</strong>「Writing Area + 增量 Commit + 无感切回」就是一个干净的小架构——架构不是具体的代码，而是把系统拆成哪几块、每块只管什么（边界）、彼此怎么传递信息（接口与数据流），以及出了冲突优先保什么（取舍）。</p>
+        <p>记一句关于架构的收获：「Writing Area + 增量 Commit + 无感切回」就是一个干净的小架构——架构不是具体的代码，而是把系统拆成哪几块、每块只管什么（边界）、彼此怎么传递信息（接口与数据流），以及出了冲突优先保什么（取舍）。</p>
       </div>
 
-      <p class="footnote">注：write-sync 工具为协作完成——本人提出交互构思、边界条件与迭代验收，Agent 负责脚本与<span class="nw">终端接口实现。</span></p>
+      <p class="footnote">
+        注：<code>write-sync</code> 工具为协作完成——本人提出交互构思、边界条件与迭代验收，Agent 负责脚本与终端接口实现。
+      </p>
     </article>
 
     <footer class="doc-footer">
-      <a href="llm-human-language.html">← 上一篇：让 LLM 说人话</a>
-      <a href="llm-to-agent.html">下一篇：从 LLM 到 Agent →</a>
+      <a href="../projects/book-cover-skill.html">← 上一篇：book-cover-skill</a>
+      <a href="short-video.html">下一篇：土味短视频分析 →</a>
     </footer>
   </main>
-
 </body>
 </html>
